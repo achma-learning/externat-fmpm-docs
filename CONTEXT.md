@@ -1,5 +1,5 @@
 # Externat FMPM — AI Context File
-_Last synced: 2026-12-07 @ 5842a5b + branch claude/gracious-goldberg-kcja6e (19 documents, download page)_
+_Last synced: 2026-12-07 @ 5842a5b + branch claude/gracious-goldberg-kcja6e (18 documents, download page)_
 
 ## 1. What This Is (Plain English)
 - **In one sentence:** a pocket library for Marrakech medical students. It holds the official hospital-internship objectives, cut by specialty and year, plus the faculty's guides, and an Android app that shows them offline with a tick-box checklist.
@@ -26,21 +26,22 @@ _Last synced: 2026-12-07 @ 5842a5b + branch claude/gracious-goldberg-kcja6e (19 
 - **Load-bearing libs:** navigation-compose 2.10.2, material3-adaptive 1.3.0 (list-detail), material3-adaptive-navigation-suite, DataStore Preferences 1.3.0, kotlinx-serialization-json 1.12.0. PDFs are drawn by the platform `android.graphics.pdf.PdfRenderer` (no PDF library). Icons are local vector drawables.
 - **Tests:** JUnit 4, Robolectric 4.17 (on SDK 34), Compose ui-test.
 - **What kind of project:** content repo (PDFs + JSON) + single-module Android app + CI.
-- **External services:** none at runtime (no network permission). GitHub Actions for builds and releases only.
+- **External services:** one at runtime: the GitHub releases API (`…/data/Updates.kt`), weekly at startup in release builds or on demand, user can turn it off. GitHub Actions for builds and releases.
 
 ## 4. Code Map (The Important Files Only)
 - `data/specialites.json` — **source of truth**: specialty → version → year → source pages. Edit this, never `index.json`.
 - `scripts/build_objectives.py` — cuts the guides into `objective par specialite/`, rewrites `data/index.json` and the README table between `<!-- TABLE:START -->` / `<!-- TABLE:END -->`.
 - `scripts/build_app_data.py` — docx → `data/objectifs.json` + `data/objectifs_report.md`. Watch out: the heading → specialty maps (`HEADINGS_2022`, `HEADINGS_OLD`, `SWITCH_OLD`) are hand-written.
 - `scripts/check_data.py` — CI sanity check (files exist, IDs unique, objectives match entries).
-- `data/guides.json` — the 19 guides/documents shipped in the app and listed on the site. `categorie` = section in the Guides tab (order of first appearance); `etablissement` = faculty named when sharing (default `FMPM`, `FMPC (Casablanca)`, or `""` when unknown).
+- `data/guides.json` — the 18 guides/documents shipped in the app and listed on the site. `categorie` = section in the Guides tab (order of first appearance); `etablissement` = faculty named when sharing (default `FMPM`, `FMPC (Casablanca)`, or `""` when unknown).
 - `scripts/build_site.py` — generates root `index.html` (download page) from `guides.json` + `index.json`. Stdlib only, deterministic; `check_data.py` fails if the page is stale. `.nojekyll` lets GitHub Pages serve files as-is.
 - `scripts/build_architecture.py` — source text of the two "architecture modulaire" tables transcribed from images; prints them to PDF with headless Chrome. Edit cells there, never the PDFs.
 - `android/app/build.gradle.kts` — build config + `CopyAppContentTask`, which copies repo PDFs/JSON into generated assets with ASCII names.
 - `android/app/src/main/java/io/github/achmalearning/externat/MainActivity.kt` — **open first**: splash, edge-to-edge, theme.
 - `…/ui/ExternatApp.kt` — navigation (bottom bar / rail, routes).
 - `…/data/Catalog.kt`, `Filters.kt`, `Search.kt` — pure logic, unit-tested.
-- `…/data/UserPreferences.kt` — DataStore: checklist, favorites, recents, settings.
+- `…/data/UserPreferences.kt` — DataStore: checklist, favorites, recents, settings, update-check state.
+- `…/data/Updates.kt` — update check: GitHub `releases/latest`, version compare, weekly rhythm. Prompt dialog in `ExternatApp.kt`, button in `ui/settings/SettingsScreen.kt`.
 - `…/ui/viewer/PdfViewer.kt` + `PdfDocument.kt` — PDF viewer (zoom, cache, rendering).
 - `android/app/src/test/…/CatalogTest.kt`, `AppSmokeTest.kt` — data tests + Robolectric UI smoke tests.
 - `.github/workflows/android.yml` — CI, signing (and the stable-tag guard), release creation.
@@ -52,7 +53,7 @@ _Last synced: 2026-12-07 @ 5842a5b + branch claude/gracious-goldberg-kcja6e (19 
 - Content changes = edit `data/specialites.json` or `drafts/*.docx` → run both build scripts → commit the generated files. No app code changes for content.
 - Never commit APKs, AABs, other keystores, `local.properties` or build folders (`.gitignore`). The one committed key is `android/signing/externat-fmpm-release.jks`. Every committed file stays under 25 MB (GitHub web upload limit).
 - Don't copy PDFs into `android/`: the Gradle task pulls them from the repo at build time.
-- App: no network, no runtime permissions, no analytics, no Firebase. Stable AndroidX/Jetpack libraries only, no alpha. Every new dependency needs a reason.
+- App: no network except the update check (one GET to the GitHub releases API, nothing sent; owner asked for it). Only the normal `INTERNET` permission, no runtime permissions, no install permission (the APK opens in the browser), no analytics, no Firebase. Stable AndroidX/Jetpack libraries only, no alpha. Every new dependency needs a reason.
 - UI text is French, in `res/values/strings.xml` (plurals where a count is shown).
 - Lint must stay at "No issues found" (`abortOnError = true`).
 - Keep the `<!-- TABLE:START -->` / `<!-- TABLE:END -->` markers in `README.md`.
@@ -79,12 +80,13 @@ _Last synced: 2026-12-07 @ 5842a5b + branch claude/gracious-goldberg-kcja6e (19 
   - `CLAUDE.md`: pointer to this file.
 - **Editor bloat in PDFs:** Illustrator/Photoshop exports can carry their editing copy in `/PieceInfo` (Charte des examens was 8 MB, modalités 16 MB). Strip it with PyMuPDF (`xref_set_key(page, "PieceInfo", "null")`, `save(garbage=4, deflate=True)`) and compare renders. Re-saving iLovePDF files makes them bigger: keep those as-is.
 - **Transcribed tables:** `{{…}}` in `build_architecture.py` = word completed where the source image was cut (grey italics in the PDF); "…" = illegible (pharmacy S4 stage length). Never fill these in by guess.
+- **Update check depends on release shape:** it reads the latest *non-pre-release* GitHub Release, strips `v` from the tag and takes the first `.apk` asset. Renaming the asset to something not ending in `.apk`, or publishing without one, silently means "no update". Debug builds never auto-check (`BuildConfig.AUTO_UPDATE_CHECK`), so Robolectric tests stay offline.
 - **Known warnings (harmless today):** the test file uses `createAndroidComposeRule`, deprecated in favor of the `v2` API (which needs explicit test synchronization). Gradle also prints "Deprecated Gradle features… incompatible with Gradle 10", coming from plugins.
 
 ## 7. Current State
 - **Last shipped:** `v1.0.0` released (signed APK + zip on GitHub Releases).
-- **Working on now:** branch `claude/gracious-goldberg-kcja6e`: 13 new documents (19 in all) grouped by section in the Guides tab, the `index.html` download page, NFC rename of the 2024 guide. Local Gradle runs were blocked by Maven Central 429s; CI on the PR is the build/test check.
-- **Owner action pending:** enable GitHub Pages (Settings → Pages → `main` / root) to publish `index.html`; the Pages API is not reachable from cloud sessions.
+- **Last merged:** PR #4: new documents grouped by section in the Guides tab, the `index.html` download page (live on GitHub Pages), NFC rename of the 2024 guide.
+- **Working on now:** PR #5: drop the 1st-year descriptif (duplicate of the first 76 pages of the S1–S8 descriptif; 18 documents) and the in-app update check (Settings button + weekly automatic check with accept/later dialog). Takes effect for users from the first release that contains it (the next one after v1.0.0).
 - **Next up:** see `TRAJECTORY.md`.
 
 ## 8. Update Protocol (Verbatim)
