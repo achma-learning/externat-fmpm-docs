@@ -27,7 +27,9 @@ fun IndexEntry.shareText(): String {
     return "Objectifs de stage — $nom — ${yearLabel()} ($v)\nvia Externat FMPM"
 }
 
-fun Guide.shareText(): String = "$titre — FMPM\nvia Externat FMPM"
+/** « Charte des examens 2017 — FMPM » ; guides de concours : FMPC ; transcriptions sans faculté citée : titre seul. */
+fun Guide.shareText(): String =
+    (if (etablissement.isBlank()) titre else "$titre — $etablissement") + "\nvia Externat FMPM"
 
 /** Retire les caractères interdits dans un nom de fichier (« Imagerie médicale / Radiologie »). */
 fun safeFileName(name: String): String =

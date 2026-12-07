@@ -5,3 +5,6 @@
 *.bat text eol=crlf
 gradlew text eol=lf
 *.jar binary
+
+# PDF : toujours binaires (sinon un PDF sans octet NUL passe pour du texte et Windows réécrit ses fins de ligne)
+*.pdf binary

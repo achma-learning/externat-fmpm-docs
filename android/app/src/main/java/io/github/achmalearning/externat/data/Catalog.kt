@@ -33,13 +33,17 @@ data class Objectif(
     val texte: String,
 )
 
-/** Un guide complet de data/guides.json. */
+/** Un guide ou document complet de data/guides.json. */
 @Serializable
 data class Guide(
     val id: String,
     val titre: String,
     val description: String,
     val fichier: String,
+    /** Rubrique de l'onglet Guides (« Règlements et examens »…). Les rubriques suivent l'ordre du fichier. */
+    val categorie: String = "",
+    /** Faculté d'origine, citée au partage : la FMPM par défaut, « FMPC (Casablanca) », ou vide si inconnue. */
+    val etablissement: String = "FMPM",
 )
 
 /** Une spécialité et toutes ses entrées (dans l'ordre de index.json). */
@@ -69,6 +73,9 @@ class Catalog(
         Specialite(dossier, list.first().nom, list.first().categorie, list)
     }
     val categories: List<String> = specialites.map { it.categorie }.distinct()
+
+    /** Guides par rubrique, dans l'ordre de première apparition dans data/guides.json. */
+    val guidesByCategorie: Map<String, List<Guide>> = guides.groupBy { it.categorie }
 
     private val specialiteByDossier = specialites.associateBy { it.dossier }
     private val entryByKey = entries.associateBy { it.key }

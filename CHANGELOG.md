@@ -15,6 +15,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 _Changes since the last version._
 
+### Added
+- 13 documents in the app and on the site (19 in all): règlement intérieur 2015, charte des examens 2017, modalités de validation, barème and blank answer sheet for QCM, programme 2015 (FM1–FM7), module descriptions (1st year; S1–S8), stage calendar template, FMPC internat/résidanat guides 2021 (médecine, pharmacie). `(pending)`
+- Medicine 4+2 and pharmacy 5+1 "architecture modulaire" tables, transcribed from images into vector PDFs by `scripts/build_architecture.py`; cut-off words completed in grey italics, the illegible S4 stage length left as "…". `(pending)`
+- `index.html` download page, generated from `data/guides.json` + `data/index.json` by `scripts/build_site.py`: APK of the latest release, documents by section, 78 objective PDFs, accent-insensitive search, year filter; `.nojekyll` for GitHub Pages. `(pending)`
+- `check_data.py` now checks `guides.json` (fields, slug ids, byte-exact NFC paths, 25 MB) and fails if `index.html` is stale. `(pending)`
+
+### Changed
+- Guides tab grouped by section (`categorie` in `guides.json`); share text names the source faculty (`etablissement`: FMPM by default, FMPC for the Casablanca guides, none for the transcriptions). `(pending)`
+- Charte des examens 8.1 → 2.0 MB and modalités de validation 16.4 → 0.8 MB by stripping Illustrator/Photoshop editing data; every page pixel-identical (MuPDF and Poppler). `(pending)`
+
+### Fixed
+- `others/Guide-de-létudiant-FMPM-2024.pdf` was stored with an NFD name while `guides.json` used NFC: byte-exact lookups (web servers, `check_data.py`) missed it. Renamed to NFC. `(pending)`
+
 ---
 
 ## [v1.0.0] — 2026-10-23
