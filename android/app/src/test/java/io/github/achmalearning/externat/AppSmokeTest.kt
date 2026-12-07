@@ -100,12 +100,18 @@ class AppSmokeTest {
 
     @Test
     @Config(qualifiers = "w411dp-h891dp")
-    fun phone_guidesTabListsSixGuides() {
+    fun phone_guidesTabGroupsDocumentsByCategory() {
         waitForText("Guides")
         compose.onAllNodesWithText("Guides").onFirst().performClick()
         waitForText("Guide de l'étudiant 2024")
-        scrollTo("Guide de stage (ancienne version)")
-        compose.onNodeWithText("Guide de stage (ancienne version)").assertExists()
+        compose.onNodeWithText("Guides de la faculté").assertExists()
+        scrollTo("Règlements et examens")
+        scrollTo("Charte des examens 2017")
+        compose.onNodeWithText("Charte des examens 2017").assertExists()
+        // Dernière rubrique, dernier document : toute la liste est atteignable.
+        scrollTo("Concours d'internat et de résidanat")
+        scrollTo("Guide des concours d'internat et de résidanat (pharmacie)")
+        compose.onNodeWithText("Guide des concours d'internat et de résidanat (pharmacie)").assertExists()
     }
 
     @Test

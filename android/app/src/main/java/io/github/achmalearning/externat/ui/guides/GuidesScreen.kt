@@ -28,10 +28,13 @@ import androidx.compose.ui.unit.dp
 import io.github.achmalearning.externat.R
 import io.github.achmalearning.externat.data.Catalog
 import io.github.achmalearning.externat.data.DocKeys
+import io.github.achmalearning.externat.data.Guide
 import io.github.achmalearning.externat.data.UserState
 import io.github.achmalearning.externat.data.document
 import io.github.achmalearning.externat.ui.AppViewModel
+import io.github.achmalearning.externat.ui.common.DocumentActions
 import io.github.achmalearning.externat.ui.common.FavoriteButton
+import io.github.achmalearning.externat.ui.common.SectionHeader
 import io.github.achmalearning.externat.ui.common.exceptBottom
 import io.github.achmalearning.externat.ui.common.rememberDocumentActions
 
@@ -67,38 +70,63 @@ fun GuidesScreen(
             item(span = { GridItemSpan(maxLineSpan) }) {
                 Text(stringResource(R.string.guides_intro), style = MaterialTheme.typography.bodyMedium)
             }
-            items(catalog.guides, key = { it.id }) { guide ->
-                val key = DocKeys.guide(guide)
-                val doc = catalog.document(key)
-                ElevatedCard(onClick = { onOpen(key) }, modifier = Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(start = 16.dp, top = 16.dp, end = 4.dp, bottom = 4.dp)) {
-                        Row(verticalAlignment = Alignment.Top) {
-                            Icon(
-                                painterResource(R.drawable.ic_book),
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.padding(top = 2.dp, end = 12.dp),
-                            )
-                            Column(Modifier.weight(1f)) {
-                                Text(guide.titre, style = MaterialTheme.typography.titleMedium)
-                                Text(
-                                    guide.description,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                        }
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                            FavoriteButton(key in user.favorites) { viewModel.toggleFavorite(key) }
-                            if (doc != null) {
-                                IconButton(onClick = { actions.share(doc) }) {
-                                    Icon(painterResource(R.drawable.ic_share), stringResource(R.string.action_share))
-                                }
-                                IconButton(onClick = { actions.save(doc) }) {
-                                    Icon(painterResource(R.drawable.ic_save), stringResource(R.string.action_save))
-                                }
-                            }
-                        }
+            // Une rubrique par catégorie de data/guides.json, dans l'ordre du fichier.
+            catalog.guidesByCategorie.forEach { (categorie, guides) ->
+                if (categorie.isNotBlank()) {
+                    item(key = "cat:$categorie", span = { GridItemSpan(maxLineSpan) }) { SectionHeader(categorie) }
+                }
+                items(guides, key = { it.id }) { guide ->
+                    GuideCard(
+                        catalog = catalog,
+                        guide = guide,
+                        isFavorite = DocKeys.guide(guide) in user.favorites,
+                        actions = actions,
+                        onToggleFavorite = { viewModel.toggleFavorite(DocKeys.guide(guide)) },
+                        onOpen = onOpen,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun GuideCard(
+    catalog: Catalog,
+    guide: Guide,
+    isFavorite: Boolean,
+    actions: DocumentActions,
+    onToggleFavorite: () -> Unit,
+    onOpen: (docKey: String) -> Unit,
+) {
+    val key = DocKeys.guide(guide)
+    val doc = catalog.document(key)
+    ElevatedCard(onClick = { onOpen(key) }, modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(start = 16.dp, top = 16.dp, end = 4.dp, bottom = 4.dp)) {
+            Row(verticalAlignment = Alignment.Top) {
+                Icon(
+                    painterResource(R.drawable.ic_book),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(top = 2.dp, end = 12.dp),
+                )
+                Column(Modifier.weight(1f)) {
+                    Text(guide.titre, style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        guide.description,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                FavoriteButton(isFavorite, onToggleFavorite)
+                if (doc != null) {
+                    IconButton(onClick = { actions.share(doc) }) {
+                        Icon(painterResource(R.drawable.ic_share), stringResource(R.string.action_share))
+                    }
+                    IconButton(onClick = { actions.save(doc) }) {
+                        Icon(painterResource(R.drawable.ic_save), stringResource(R.string.action_save))
                     }
                 }
             }

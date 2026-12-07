@@ -41,7 +41,7 @@ app/src/main/java/io/github/achmalearning/externat/
     ├── AppViewModel.kt      catalogue + état utilisateur (StateFlow)
     ├── ExternatApp.kt       NavigationSuiteScaffold (barre en bas / rail) + NavHost
     ├── objectifs/           liste-détail (NavigableListDetailPaneScaffold), checklist
-    ├── guides/              les 6 guides
+    ├── guides/              guides et documents, par rubrique (data/guides.json)
     ├── favoris/             favoris et récemment ouverts
     ├── viewer/              PdfDocument (PdfRenderer + cache) et PdfViewer (zoom, pages)
     ├── settings/            thème, couleurs dynamiques, pages sombres, à propos
@@ -50,7 +50,7 @@ app/src/main/java/io/github/achmalearning/externat/
 ```
 
 - **Catalogue** : `data/index.json` (78 PDF), `data/objectifs.json` (texte des objectifs),
-  `data/guides.json` (6 guides) sont lus une fois au démarrage ; l'écran de démarrage reste affiché
+  `data/guides.json` (19 guides et documents, `categorie` = rubrique, `etablissement` = faculté citée au partage) sont lus une fois au démarrage ; l'écran de démarrage reste affiché
   le temps de les charger.
 - **Checklist** : un `Set<String>` d'`id` d'objectifs dans DataStore. Les `id`
   (`cardiologie:2022:3A:01`) sont stables : la checklist survit aux redémarrages et aux mises à jour

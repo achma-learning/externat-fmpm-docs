@@ -1,5 +1,5 @@
 # Externat FMPM — AI Context File
-_Last synced: 2026-10-23 @ f5eac2f (main, after PR #1)_
+_Last synced: 2026-12-07 @ 5842a5b + branch claude/gracious-goldberg-kcja6e (19 documents, download page)_
 
 ## 1. What This Is (Plain English)
 - **In one sentence:** a pocket library for Marrakech medical students. It holds the official hospital-internship objectives, cut by specialty and year, plus the faculty's guides, and an Android app that shows them offline with a tick-box checklist.
@@ -12,7 +12,8 @@ _Last synced: 2026-10-23 @ f5eac2f (main, after PR #1)_
   - Python 3 + `pip install pymupdf python-docx` (data scripts).
   - JDK 17+ and the Android SDK with API 37. Point `android/local.properties` at it (`sdk.dir=…`, not committed) or set `ANDROID_HOME`.
   - Linux only: `export LC_ALL=C.UTF-8` before Gradle, or file names with accents break the build.
-- **Regenerate the data:** `python scripts/build_objectives.py`, then `python scripts/build_app_data.py`, then `python scripts/check_data.py`.
+- **Regenerate the data:** `python scripts/build_objectives.py`, then `python scripts/build_app_data.py`, then `python scripts/build_site.py` (download page), then `python scripts/check_data.py`.
+- **Add a guide/document:** PDF in `others/` (NFC name, < 25 MB) + one line in `data/guides.json`, then `build_site.py`. No app code.
 - **See the app:** `cd android && ./gradlew :app:assembleDebug` → install `android/app/build/outputs/apk/debug/app-debug.apk` on a phone.
 - **Tests + lint:** `cd android && ./gradlew :app:testDebugUnitTest :app:lintDebug`.
 - **Build / deploy:** every push to `main` → GitHub Actions builds the APK (artifact `externat-fmpm-apk`). Pushing a tag `v1.2.3` → GitHub Release with `.apk` + `.zip`. Steps are in `RELEASE.md`.
@@ -32,7 +33,9 @@ _Last synced: 2026-10-23 @ f5eac2f (main, after PR #1)_
 - `scripts/build_objectives.py` — cuts the guides into `objective par specialite/`, rewrites `data/index.json` and the README table between `<!-- TABLE:START -->` / `<!-- TABLE:END -->`.
 - `scripts/build_app_data.py` — docx → `data/objectifs.json` + `data/objectifs_report.md`. Watch out: the heading → specialty maps (`HEADINGS_2022`, `HEADINGS_OLD`, `SWITCH_OLD`) are hand-written.
 - `scripts/check_data.py` — CI sanity check (files exist, IDs unique, objectives match entries).
-- `data/guides.json` — the 6 full guides shipped in the app.
+- `data/guides.json` — the 19 guides/documents shipped in the app and listed on the site. `categorie` = section in the Guides tab (order of first appearance); `etablissement` = faculty named when sharing (default `FMPM`, `FMPC (Casablanca)`, or `""` when unknown).
+- `scripts/build_site.py` — generates root `index.html` (download page) from `guides.json` + `index.json`. Stdlib only, deterministic; `check_data.py` fails if the page is stale. `.nojekyll` lets GitHub Pages serve files as-is.
+- `scripts/build_architecture.py` — source text of the two "architecture modulaire" tables transcribed from images; prints them to PDF with headless Chrome. Edit cells there, never the PDFs.
 - `android/app/build.gradle.kts` — build config + `CopyAppContentTask`, which copies repo PDFs/JSON into generated assets with ASCII names.
 - `android/app/src/main/java/io/github/achmalearning/externat/MainActivity.kt` — **open first**: splash, edge-to-edge, theme.
 - `…/ui/ExternatApp.kt` — navigation (bottom bar / rail, routes).
@@ -58,7 +61,7 @@ _Last synced: 2026-10-23 @ f5eac2f (main, after PR #1)_
 ## 6. Fragile Bits & Landmines
 - **Objective IDs are positional** (`cardiologie:2022:3A:01` = 1st objective of that entry). Inserting or removing an objective in a docx shifts later IDs, so already-ticked boxes move to the wrong objective. Prefer appending.
 - **Signing key = update path.** Android only updates an app with an APK signed by the same key. All releases are signed with the public repo key (`android/signing/`, password in `build.gradle.kts`, public on purpose). Replacing or regenerating that key forces every user to uninstall, and the checklist is lost. Accepted trade-off: anyone can sign an "update" with it.
-- **Accented file names:** `others/Guide-de-létudiant-FMPM-2024.pdf` is stored NFD in git, the others NFC. The copy task matches names after Unicode normalization (`build.gradle.kts`, `resolve()` at line 137). The JVM also needs a UTF-8 locale on Linux (symptom: `Failed to create MD5 hash for file … th��sard`).
+- **Accented file names:** every tracked path is NFC (the 2024 student guide was NFD until 2026-12; renamed). Web servers (GitHub Pages) match bytes, so an NFD file 404s from `index.html`: `check_data.py` now rejects any `fichier` that isn't found byte-exactly. The Gradle copy task still tolerates NFD (`resolve()` in `build.gradle.kts`). The JVM needs a UTF-8 locale on Linux (symptom: `Failed to create MD5 hash for file … th��sard`).
 - **`build_app_data.py` heuristics:**
   - a line ending with ":" becomes the sub-header of the lines after it;
   - a `)` that closes a parenthesis that was never opened ends that list;
@@ -74,11 +77,14 @@ _Last synced: 2026-10-23 @ f5eac2f (main, after PR #1)_
   - `drafts/*.docx`: the text source, not leftovers.
   - `android/distribution/README-installation.txt`: goes into the release zip.
   - `CLAUDE.md`: pointer to this file.
+- **Editor bloat in PDFs:** Illustrator/Photoshop exports can carry their editing copy in `/PieceInfo` (Charte des examens was 8 MB, modalités 16 MB). Strip it with PyMuPDF (`xref_set_key(page, "PieceInfo", "null")`, `save(garbage=4, deflate=True)`) and compare renders. Re-saving iLovePDF files makes them bigger: keep those as-is.
+- **Transcribed tables:** `{{…}}` in `build_architecture.py` = word completed where the source image was cut (grey italics in the PDF); "…" = illegible (pharmacy S4 stage length). Never fill these in by guess.
 - **Known warnings (harmless today):** the test file uses `createAndroidComposeRule`, deprecated in favor of the `v2` API (which needs explicit test synchronization). Gradle also prints "Deprecated Gradle features… incompatible with Gradle 10", coming from plugins.
 
 ## 7. Current State
-- **Last shipped:** PR #1 merged into `main` (data pipeline with 1,331 objectives, the full Android app, CI, docs). CI is green on `main`, and the APK artifact builds (debug-signed: no secrets yet).
-- **Working on now:** first release `v1.0.0`. PR #2 (public signing key) is merged. Tag push from the cloud session was refused, so the workflow gained a manual `version` input that creates tag + Release. After that PR merges, run it with `version=1.0.0`.
+- **Last shipped:** `v1.0.0` released (signed APK + zip on GitHub Releases).
+- **Working on now:** branch `claude/gracious-goldberg-kcja6e`: 13 new documents (19 in all) grouped by section in the Guides tab, the `index.html` download page, NFC rename of the 2024 guide. Local Gradle runs were blocked by Maven Central 429s; CI on the PR is the build/test check.
+- **Owner action pending:** enable GitHub Pages (Settings → Pages → `main` / root) to publish `index.html`; the Pages API is not reachable from cloud sessions.
 - **Next up:** see `TRAJECTORY.md`.
 
 ## 8. Update Protocol (Verbatim)

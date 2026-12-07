@@ -60,7 +60,7 @@
     </plurals>
 
     <!-- Guides -->
-    <string name="guides_intro">Guides complets de la FMPM, lisibles hors ligne.</string>
+    <string name="guides_intro">Guides, règlements et programmes de la FMPM, et guides de concours de la FMPC, lisibles hors ligne.</string>
 
     <!-- Favoris & récents -->
     <string name="section_favorites">Favoris</string>
@@ -98,8 +98,8 @@
     <string name="settings_data">Données</string>
     <string name="settings_about">À propos</string>
     <string name="about_version">Version %1$s</string>
-    <string name="about_text">Objectifs de stage et guides de la Faculté de Médecine et de Pharmacie de Marrakech, consultables hors ligne. Application personnelle, non officielle.</string>
+    <string name="about_text">Objectifs de stage et documents de la Faculté de Médecine et de Pharmacie de Marrakech, consultables hors ligne. Application personnelle, non officielle.</string>
     <string name="about_privacy">Aucune connexion internet, aucune permission, aucune statistique : la checklist et les favoris restent sur l\'appareil.</string>
-    <string name="about_sources">Sources : Guide de stage hospitalier 2022, ancien guide de stage, guides de l\'étudiant 2015 et 2024, guide du résident et de l\'interne 2017, guide pratique du thésard 2015.</string>
+    <string name="about_sources">Sources : objectifs tirés du Guide de stage hospitalier 2022 et de l\'ancien guide de stage. Les documents de l\'onglet Guides viennent de la FMPM, sauf les deux guides de concours d\'internat et de résidanat (FMPC, Casablanca) et les deux tableaux d\'architecture modulaire, transcrits d\'images.</string>
     <string name="loading_error">Impossible de charger le contenu : %1$s</string>
 </resources>

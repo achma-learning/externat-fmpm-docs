@@ -2,6 +2,8 @@
 
 > Les objectifs de stage hospitalier de la FMPM (Marrakech), découpés par spécialité et par année, et une appli Android pour les cocher hors ligne.
 
+**Tout télécharger depuis un navigateur :** la page [`index.html`](index.html) liste l'APK, les 19 guides et documents et les 78 PDF d'objectifs (voir [Site de téléchargement](#site-de-téléchargement)).
+
 **Démarrage rapide :** 1. télécharger `externat-fmpm-X.Y.Z.apk` dans [Releases](../../releases) · 2. l'ouvrir sur le téléphone et autoriser « sources inconnues » · 3. choisir une spécialité, cocher ses objectifs.
 
 _TODO : ajouter une capture d'écran (liste des spécialités + checklist)._
@@ -10,7 +12,7 @@ _TODO : ajouter une capture d'écran (liste des spécialités + checklist)._
 
 Les objectifs de stage sont noyés dans deux longs guides PDF : le **guide de stage hospitalier 2022** et l'**ancien guide**. Ce dépôt les découpe en un PDF par service, par année et par version (78 fichiers, 43 spécialités), en extrait le texte, et l'application Android **Externat FMPM** les rend consultables partout : checklist par objectif, recherche dans le texte, PDF, partage WhatsApp. Elle fonctionne **sans internet et sans aucune permission**. Tout le contenu est dans l'APK, rien ne sort du téléphone.
 
-Elle embarque aussi les guides complets : guide de l'étudiant 2024 et 2015, guide du résident et de l'interne 2017, guide pratique du thésard 2015, guide de stage 2022 et ancienne version.
+Elle embarque aussi 19 guides et documents, classés par rubrique : guides de la faculté (étudiant 2024 et 2015, résident et interne 2017, thésard 2015), guides de stage (2022, ancienne version, calendrier des stages), règlements et examens (règlement intérieur 2015, charte des examens 2017, modalités de validation, barème et feuille de réponses QCM), programmes des études (réforme 2015, descriptifs des modules S1-S8, architecture modulaire médecine 4+2 et pharmacie 5+1) et les deux guides des concours d'internat et de résidanat 2021 de la **FMPC (Casablanca)**.
 
 ## Installer et lancer
 
@@ -48,16 +50,25 @@ Sur tablette ou en paysage, la liste et le détail s'affichent côte à côte.
 ```
 objective par specialite/<dossier>/<année> - objective de stage <2022|old>.pdf   ← 78 extraits
 sources/          guides de stage complets (2022, ancien compressé, liste texte des objectifs)
-others/           guides de l'étudiant 2015/2024, résident-interne 2017, thésard 2015
+others/           guides de la faculté, règlements, examens, programmes, guides de concours FMPC
 drafts/           transcriptions corrigées à la main (.docx) : source du texte des objectifs
 data/             specialites.json (source de vérité), index.json, objectifs.json, guides.json
-scripts/          build_objectives.py, build_app_data.py, check_data.py
+scripts/          build_objectives.py, build_app_data.py, check_data.py, build_site.py, build_architecture.py
+index.html        page de téléchargement (générée par build_site.py) ; .nojekyll pour GitHub Pages
 android/          l'application (voir android/README.md)
 ```
 
 Nom des fichiers : `1A` … `6A` = année du stage ; `4A-5A` = le guide place le stage en 4ème et 5ème année ; `3A-6A` = de la 3ème à la 6ème année (centre de santé) ; `XA` = année non précisée par le guide. Les dossiers sont en minuscules, sans accents ni espaces.
 
-**Mettre à jour le contenu** (aucun code à modifier) : corriger `data/specialites.json` ou les `drafts/*.docx`, relancer les deux scripts, relire `data/objectifs_report.md`, pousser. La CI reconstruit l'APK. Attention : les `id` des objectifs suivent leur ordre dans chaque entrée, donc en insérer un décale les cases déjà cochées après lui.
+**Ajouter un guide ou un document** : déposer le PDF dans `others/` (nom en NFC, < 25 Mo), ajouter une ligne à `data/guides.json` (`id` en minuscules-tirets, `titre`, `description`, `categorie` = rubrique ; `etablissement` si ce n'est pas la FMPM, vide si inconnu), puis `python scripts/build_site.py`. Aucun code à modifier.
+
+**Mettre à jour le contenu** (aucun code à modifier) : corriger `data/specialites.json` ou les `drafts/*.docx`, relancer les deux scripts puis `build_site.py`, relire `data/objectifs_report.md`, pousser. La CI reconstruit l'APK. Attention : les `id` des objectifs suivent leur ordre dans chaque entrée, donc en insérer un décale les cases déjà cochées après lui.
+
+## Site de téléchargement
+
+`index.html` est une page autonome (aucune ressource externe) qui liste tout le contenu de l'app : l'APK de la dernière release, les guides et documents par rubrique, et les PDF d'objectifs par spécialité, avec recherche sans accents et filtre par année (`?q=charte&annee=4` dans l'adresse). Elle est générée depuis `data/guides.json` et `data/index.json` par `python scripts/build_site.py` ; la CI échoue si elle n'est pas à jour.
+
+**La mettre en ligne (une fois) :** Settings → Pages → Source « Deploy from a branch » → `main` / `/ (root)` → Save. Adresse : https://achma-learning.github.io/externat-fmpm-docs/. Le fichier `.nojekyll` fait servir les fichiers tels quels. Hors ligne, `index.html` s'ouvre aussi directement depuis un clone du dépôt.
 
 ## Spécialités
 

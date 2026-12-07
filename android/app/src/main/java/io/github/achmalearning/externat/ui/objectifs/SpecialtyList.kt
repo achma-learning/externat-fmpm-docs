@@ -40,7 +40,6 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
@@ -61,6 +60,7 @@ import io.github.achmalearning.externat.data.shortLabel
 import io.github.achmalearning.externat.ui.common.FavoriteButton
 import io.github.achmalearning.externat.ui.common.exceptBottom
 import io.github.achmalearning.externat.ui.common.ProgressRow
+import io.github.achmalearning.externat.ui.common.SectionHeader
 import io.github.achmalearning.externat.ui.common.highlighted
 
 private const val SEARCH_LIMIT = 200
@@ -183,16 +183,6 @@ private fun Filters(year: Int?, version: VersionFilter, onChange: (Int?, Version
         }
         HorizontalDivider(Modifier.padding(top = 4.dp))
     }
-}
-
-@Composable
-private fun SectionHeader(text: String) {
-    Text(
-        text,
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(top = 12.dp, bottom = 4.dp).semantics { heading() },
-    )
 }
 
 @OptIn(ExperimentalLayoutApi::class)

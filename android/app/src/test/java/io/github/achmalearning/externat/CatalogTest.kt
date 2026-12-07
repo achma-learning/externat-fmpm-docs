@@ -1,6 +1,7 @@
 package io.github.achmalearning.externat
 
 import io.github.achmalearning.externat.data.Catalog
+import io.github.achmalearning.externat.data.DocKeys
 import io.github.achmalearning.externat.data.IndexEntry
 import io.github.achmalearning.externat.data.Objectif
 import io.github.achmalearning.externat.data.RecentItem
@@ -14,6 +15,7 @@ import io.github.achmalearning.externat.data.matchesYear
 import io.github.achmalearning.externat.data.progressOf
 import io.github.achmalearning.externat.data.searchObjectifs
 import io.github.achmalearning.externat.data.shareFileName
+import io.github.achmalearning.externat.data.shareText
 import io.github.achmalearning.externat.data.sourceLabel
 import io.github.achmalearning.externat.data.withOpened
 import org.junit.Assert.assertEquals
@@ -50,7 +52,7 @@ class CatalogTest {
     fun parsesIndexAndObjectifs() {
         assertEquals(78, catalog.entries.size)
         assertEquals(43, catalog.specialites.size)
-        assertEquals(6, catalog.guides.size)
+        assertEquals(19, catalog.guides.size)
         assertTrue(catalog.objectifs.size > 1000)
         assertEquals(catalog.objectifs.size, catalog.objectifs.map { it.id }.toSet().size)
         // Chaque objectif appartient à une entrée de index.json.
@@ -61,6 +63,36 @@ class CatalogTest {
         assertTrue(catalog.objectifs(cardio).any { it.texte.contains("dyspnée") })
         // Objectifs non élaborés dans l'ancien guide : 0 est correct.
         assertTrue(catalog.objectifs(catalog.entry("medecine-sociale-2eme-annee:old:2A")!!).isEmpty())
+    }
+
+    @Test
+    fun guidesAreGroupedAndAttributed() {
+        assertEquals(
+            listOf(
+                "Guides de la faculté",
+                "Guides de stage",
+                "Règlements et examens",
+                "Programmes des études",
+                "Concours d'internat et de résidanat",
+            ),
+            catalog.guidesByCategorie.keys.toList(),
+        )
+        assertEquals(catalog.guides.size, catalog.guidesByCategorie.values.sumOf { it.size })
+        catalog.guides.forEach { g ->
+            // L'id sert de nom d'asset (guides/<id>.pdf) : déjà un slug, donc pas de collision possible.
+            assertTrue(g.id, g.id.matches(Regex("[a-z0-9]+(-[a-z0-9]+)*")))
+            assertNotNull(g.id, catalog.document(DocKeys.guide(g)))
+        }
+        assertEquals("Charte des examens 2017 — FMPM\nvia Externat FMPM", catalog.guide("charte-examens-2017")!!.shareText())
+        assertEquals(
+            "Guide des concours d'internat et de résidanat (pharmacie) — FMPC (Casablanca)\nvia Externat FMPM",
+            catalog.guide("guide-concours-fmpc-pharmacie")!!.shareText(),
+        )
+        // Transcription sans faculté citée : pas d'attribution inventée.
+        assertEquals(
+            "Architecture modulaire : Docteur en médecine (4 + 2)\nvia Externat FMPM",
+            catalog.guide("architecture-medecine")!!.shareText(),
+        )
     }
 
     @Test
