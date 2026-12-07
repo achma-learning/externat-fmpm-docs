@@ -303,7 +303,7 @@ def render() -> str:
 <section id="app" class="app" aria-labelledby="app-title">
 <div>
 <h2 id="app-title">Application Android</h2>
-<p>Checklist des objectifs, recherche plein texte et tous les PDF de cette page. Hors ligne, sans aucune permission. Android 7.0 et plus.</p>
+<p>Checklist des objectifs, recherche plein texte et tous les PDF de cette page. Hors ligne, aucune permission à accorder ; propose elle-même les nouvelles versions. Android 7.0 et plus.</p>
 </div>
 <div class="app-actions">
 <a class="btn primary" id="apk-link" href="{REPO_URL}/releases/latest">{ICON_ANDROID}<span id="apk-label">Télécharger l’APK</span></a>

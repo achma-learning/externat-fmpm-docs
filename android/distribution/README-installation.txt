@@ -2,7 +2,9 @@ EXTERNAT FMPM — INSTALLATION SUR ANDROID
 ========================================
 
 Application hors ligne : objectifs de stage (checklist) et guides de la FMPM.
-Android 7.0 ou plus récent, téléphone ou tablette. Aucune permission demandée.
+Android 7.0 ou plus récent, téléphone ou tablette. Aucune permission à accorder.
+Une fois par semaine (désactivable dans Paramètres), l'application vérifie
+sur GitHub si une nouvelle version existe et propose de la télécharger.
 
 1. INSTALLER
 ------------

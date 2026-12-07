@@ -21,6 +21,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -28,11 +29,15 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.achmalearning.externat.BuildConfig
 import io.github.achmalearning.externat.R
 import io.github.achmalearning.externat.data.ThemeMode
 import io.github.achmalearning.externat.data.UserState
 import io.github.achmalearning.externat.ui.AppViewModel
+import io.github.achmalearning.externat.ui.UpdateState
+import java.text.DateFormat
+import java.util.Date
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -87,6 +92,41 @@ fun SettingsScreen(user: UserState, viewModel: AppViewModel, onBack: () -> Unit)
                 supportingContent = { Text(stringResource(R.string.clear_history_message)) },
                 leadingContent = { Icon(painterResource(R.drawable.ic_history), null) },
                 modifier = Modifier.clickable(role = Role.Button, onClick = viewModel::clearRecents),
+            )
+            HorizontalDivider()
+            Section(stringResource(R.string.settings_updates))
+            val update by viewModel.update.collectAsStateWithLifecycle()
+            val version = BuildConfig.VERSION_NAME
+            val status = when (val u = update) {
+                UpdateState.Idle -> stringResource(
+                    R.string.update_status_idle,
+                    version,
+                    if (user.lastUpdateCheck > 0) {
+                        DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(user.lastUpdateCheck))
+                    } else {
+                        stringResource(R.string.update_never)
+                    },
+                )
+                UpdateState.Checking -> stringResource(R.string.update_status_checking)
+                UpdateState.UpToDate -> stringResource(R.string.update_status_up_to_date, version)
+                is UpdateState.Available -> stringResource(R.string.update_status_available, u.update.version)
+                UpdateState.Failed -> stringResource(R.string.update_status_failed)
+            }
+            ListItem(
+                headlineContent = { Text(stringResource(R.string.update_check)) },
+                supportingContent = { Text(status) },
+                leadingContent = { Icon(painterResource(R.drawable.ic_update), null) },
+                modifier = Modifier.clickable(
+                    enabled = update != UpdateState.Checking,
+                    role = Role.Button,
+                    onClick = { viewModel.checkForUpdate() },
+                ),
+            )
+            SwitchItem(
+                stringResource(R.string.update_auto),
+                stringResource(R.string.update_auto_summary),
+                user.autoUpdateCheck,
+                viewModel::setAutoUpdateCheck,
             )
             HorizontalDivider()
             Section(stringResource(R.string.settings_about))

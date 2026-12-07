@@ -40,7 +40,13 @@ android {
     }
 
     buildTypes {
+        // Recherche automatique des mises à jour au démarrage : release uniquement. Les tests Robolectric
+        // tournent en debug : ni réseau ni boîte de dialogue imprévue. Le bouton manuel marche partout.
+        debug {
+            buildConfigField("boolean", "AUTO_UPDATE_CHECK", "false")
+        }
         release {
+            buildConfigField("boolean", "AUTO_UPDATE_CHECK", "true")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

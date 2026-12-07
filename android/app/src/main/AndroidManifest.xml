@@ -2,7 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Aucune permission : tout le contenu est embarqué, l'app fonctionne hors ligne. -->
+    <!-- Tout le contenu est embarqué : l'app fonctionne hors ligne. Seule connexion : la recherche de mise à jour
+         (API GitHub des releases, une fois par semaine ou à la demande, désactivable). Permission normale,
+         accordée à l'installation sans question. -->
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:allowBackup="true"

@@ -1,11 +1,13 @@
 package io.github.achmalearning.externat
 
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
@@ -112,6 +114,20 @@ class AppSmokeTest {
         scrollTo("Concours d'internat et de résidanat")
         scrollTo("Guide des concours d'internat et de résidanat (pharmacie)")
         compose.onNodeWithText("Guide des concours d'internat et de résidanat (pharmacie)").assertExists()
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h891dp")
+    fun phone_settingsOfferUpdateCheck() {
+        waitForText("Objectifs de stage")
+        compose.onAllNodesWithContentDescription("Paramètres").onFirst().performClick()
+        waitForText("Mises à jour")
+        // Debug : pas de recherche automatique, donc aucune boîte de dialogue ni requête réseau.
+        compose.onAllNodesWithText("Mise à jour disponible").assertCountEquals(0)
+        scrollTo("Rechercher une mise à jour")
+        compose.onNodeWithText("dernière vérification : jamais", substring = true).assertExists()
+        scrollTo("Vérifier chaque semaine")
+        compose.onNodeWithText("Vérifier chaque semaine").assertIsOn()
     }
 
     @Test

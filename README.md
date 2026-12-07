@@ -10,7 +10,7 @@ _TODO : ajouter une capture d'écran (liste des spécialités + checklist)._
 
 ## Ce que c'est
 
-Les objectifs de stage sont noyés dans deux longs guides PDF : le **guide de stage hospitalier 2022** et l'**ancien guide**. Ce dépôt les découpe en un PDF par service, par année et par version (78 fichiers, 43 spécialités), en extrait le texte, et l'application Android **Externat FMPM** les rend consultables partout : checklist par objectif, recherche dans le texte, PDF, partage WhatsApp. Elle fonctionne **sans internet et sans aucune permission**. Tout le contenu est dans l'APK, rien ne sort du téléphone.
+Les objectifs de stage sont noyés dans deux longs guides PDF : le **guide de stage hospitalier 2022** et l'**ancien guide**. Ce dépôt les découpe en un PDF par service, par année et par version (78 fichiers, 43 spécialités), en extrait le texte, et l'application Android **Externat FMPM** les rend consultables partout : checklist par objectif, recherche dans le texte, PDF, partage WhatsApp. Elle fonctionne **sans internet** : tout le contenu est dans l'APK, rien ne sort du téléphone. Seule connexion : une fois par semaine (désactivable), elle demande à GitHub s'il existe une nouvelle version et propose de la télécharger.
 
 Elle embarque aussi 18 guides et documents, classés par rubrique : guides de la faculté (étudiant 2024 et 2015, résident et interne 2017, thésard 2015), guides de stage (2022, ancienne version, calendrier des stages), règlements et examens (règlement intérieur 2015, charte des examens 2017, modalités de validation, barème et feuille de réponses QCM), programmes des études (réforme 2015, descriptif des modules de S1 à S8 (1re à 4e année), architecture modulaire médecine 4+2 et pharmacie 5+1) et les deux guides des concours d'internat et de résidanat 2021 de la **FMPC (Casablanca)**.
 
@@ -44,6 +44,8 @@ Les APK sont signés avec une clé **publique, versionnée dans le dépôt** (`a
 La recherche ignore les accents et cherche aussi dans le texte : « hemorragie post partum » trouve les objectifs de gynéco 6A et de l'ancien guide.
 
 Sur tablette ou en paysage, la liste et le détail s'affichent côte à côte.
+
+**Mises à jour** : au démarrage, au plus une fois par semaine, l'app vérifie la dernière release du dépôt. Si une version plus récente existe, elle propose **Mettre à jour** (l'APK s'ouvre dans le navigateur ; l'installer par-dessus garde la checklist) ou **Plus tard** (cette version n'est plus proposée automatiquement). Bouton manuel et interrupteur dans **Paramètres → Mises à jour**.
 
 ## Organisation du dépôt
 

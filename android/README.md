@@ -36,6 +36,7 @@ app/src/main/java/io/github/achmalearning/externat/
 │   ├── Documents.kt         clés s:/e:/g: (favoris, historique) -> DocRef (PDF + partage)
 │   ├── ContentRepository.kt lecture des assets JSON (hors thread UI)
 │   ├── UserPreferences.kt   DataStore : checklist, favoris, 20 récents, réglages, filtres
+│   ├── Updates.kt           recherche de mise à jour (API GitHub releases), comparaison de versions
 │   └── PdfFiles.kt          copie asset -> filesDir, partage FileProvider, SAF, « Ouvrir avec »
 └── ui/
     ├── AppViewModel.kt      catalogue + état utilisateur (StateFlow)
@@ -44,7 +45,7 @@ app/src/main/java/io/github/achmalearning/externat/
     ├── guides/              guides et documents, par rubrique (data/guides.json)
     ├── favoris/             favoris et récemment ouverts
     ├── viewer/              PdfDocument (PdfRenderer + cache) et PdfViewer (zoom, pages)
-    ├── settings/            thème, couleurs dynamiques, pages sombres, à propos
+    ├── settings/            thème, couleurs dynamiques, pages sombres, mises à jour, à propos
     ├── common/              boutons favori, progression, actions partager / enregistrer
     └── theme/               Material 3, couleurs dynamiques, palette teal de repli
 ```
@@ -62,7 +63,14 @@ app/src/main/java/io/github/achmalearning/externat/
   non affichée est recyclée.
 - **Partage** : copie nommée lisiblement dans `cacheDir/share/` puis `FileProvider` (`content://`,
   `application/pdf`, lecture accordée). **Enregistrer** : `CreateDocument` (Storage Access
-  Framework). Aucune permission, sur aucune version d'Android.
+  Framework). Aucune permission d'exécution, sur aucune version d'Android.
+- **Mises à jour** : `Updates.fetchLatest` fait un GET de
+  `api.github.com/repos/achma-learning/externat-fmpm-docs/releases/latest` (`HttpURLConnection`,
+  aucune dépendance, aucune donnée envoyée). Automatique au démarrage si la dernière vérification a
+  7 jours (`last_update_check` dans DataStore), en release seulement (`BuildConfig.AUTO_UPDATE_CHECK`,
+  `false` en debug : les tests ne touchent pas le réseau). « Mettre à jour » ouvre l'URL de l'APK dans
+  le navigateur (pas de `REQUEST_INSTALL_PACKAGES`) ; « Plus tard » mémorise la version refusée, qui
+  n'est plus proposée automatiquement. Seule permission : `INTERNET` (normale, sans question).
 - **Tablette** : `NavigationSuiteScaffold` choisit barre du bas / rail selon la taille de fenêtre ;
   le module Objectifs passe en deux volets (liste à gauche, checklist ou PDF à droite).
 
@@ -109,8 +117,10 @@ Android n'installe une nouvelle version par-dessus l'ancienne **que si les deux 
 
 ## Tests
 
+- `UpdatesTest` : comparaison de versions (SemVer, pré-versions), lecture de la réponse GitHub,
+  rythme hebdomadaire, version refusée non reproposée.
 - `CatalogTest` : lecture des vrais `index.json` / `objectifs.json`, filtres d'année (`3A-6A`,
   `4A-5A`, `XA`), recherche sans accents et surlignage, progression, historique, libellés.
 - `AppSmokeTest` (Robolectric, SDK 34) : démarrage, liste -> détail, case cochée persistée (y compris
-  après recréation de l'activité), recherche plein texte, onglet Guides, deux volets sur tablette.
+  après recréation de l'activité), recherche plein texte, onglet Guides, section Mises à jour des paramètres, deux volets sur tablette.
   Le rendu des pages PDF (PdfRenderer) n'est pas simulé par Robolectric : il se vérifie sur appareil.

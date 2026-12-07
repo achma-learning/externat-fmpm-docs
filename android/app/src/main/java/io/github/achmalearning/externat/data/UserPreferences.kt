@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -38,6 +39,12 @@ data class UserState(
     val darkPages: Boolean = false,
     val yearFilter: Int? = null,
     val versionFilter: VersionFilter = VersionFilter.BOTH,
+    /** Recherche automatique des mises à jour (une fois par semaine, au démarrage). */
+    val autoUpdateCheck: Boolean = true,
+    /** Dernière recherche réussie (ms depuis epoch), 0 = jamais. */
+    val lastUpdateCheck: Long = 0,
+    /** Version refusée (« Plus tard ») : la recherche automatique ne la propose plus. */
+    val dismissedUpdate: String? = null,
 )
 
 const val MAX_RECENTS = 20
@@ -65,6 +72,9 @@ class UserPreferences(context: Context) {
         val darkPages = booleanPreferencesKey("dark_pages")
         val year = intPreferencesKey("filter_year")
         val version = stringPreferencesKey("filter_version")
+        val autoUpdateCheck = booleanPreferencesKey("auto_update_check")
+        val lastUpdateCheck = longPreferencesKey("last_update_check")
+        val dismissedUpdate = stringPreferencesKey("dismissed_update")
     }
 
     val state: Flow<UserState> = store.data
@@ -80,6 +90,9 @@ class UserPreferences(context: Context) {
                 darkPages = p[Keys.darkPages] ?: false,
                 yearFilter = p[Keys.year]?.takeIf { it in YEARS },
                 versionFilter = VersionFilter.fromStorage(p[Keys.version]),
+                autoUpdateCheck = p[Keys.autoUpdateCheck] ?: true,
+                lastUpdateCheck = p[Keys.lastUpdateCheck] ?: 0,
+                dismissedUpdate = p[Keys.dismissedUpdate],
             )
         }
 
@@ -108,6 +121,9 @@ class UserPreferences(context: Context) {
     suspend fun setThemeMode(mode: ThemeMode) = store.edit { it[Keys.theme] = mode.storageKey }
     suspend fun setDynamicColor(enabled: Boolean) = store.edit { it[Keys.dynamicColor] = enabled }
     suspend fun setDarkPages(enabled: Boolean) = store.edit { it[Keys.darkPages] = enabled }
+    suspend fun setAutoUpdateCheck(enabled: Boolean) = store.edit { it[Keys.autoUpdateCheck] = enabled }
+    suspend fun setLastUpdateCheck(at: Long) = store.edit { it[Keys.lastUpdateCheck] = at }
+    suspend fun setDismissedUpdate(version: String) = store.edit { it[Keys.dismissedUpdate] = version }
 
     suspend fun setFilters(year: Int?, version: VersionFilter) = store.edit {
         if (year == null) it.remove(Keys.year) else it[Keys.year] = year
