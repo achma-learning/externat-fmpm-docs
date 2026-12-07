@@ -85,8 +85,8 @@ _Last synced: 2026-12-07 @ 5842a5b + branch claude/gracious-goldberg-kcja6e (18 
 
 ## 7. Current State
 - **Last shipped:** `v1.0.0` released (signed APK + zip on GitHub Releases).
-- **Last merged:** PR #4: new documents grouped by section in the Guides tab, the `index.html` download page (live on GitHub Pages), NFC rename of the 2024 guide.
-- **Working on now:** PR #5: drop the 1st-year descriptif (duplicate of the first 76 pages of the S1–S8 descriptif; 18 documents) and the in-app update check (Settings button + weekly automatic check with accept/later dialog). Takes effect for users from the first release that contains it (the next one after v1.0.0).
+- **Last merged:** PR #5: in-app update check (Settings button + weekly check at startup, Mettre à jour / Plus tard dialog), duplicate 1st-year descriptif dropped (18 documents).
+- **Working on now:** fix the new Settings smoke test (it scrolled with the lazy-list helper; Settings is a plain scrolling Column), which left `main` red after PR #5.
 - **Next up:** see `TRAJECTORY.md`.
 
 ## 8. Update Protocol (Verbatim)
