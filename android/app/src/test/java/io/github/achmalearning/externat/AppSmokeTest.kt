@@ -13,6 +13,7 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
@@ -124,10 +125,10 @@ class AppSmokeTest {
         waitForText("Mises à jour")
         // Debug : pas de recherche automatique, donc aucune boîte de dialogue ni requête réseau.
         compose.onAllNodesWithText("Mise à jour disponible").assertCountEquals(0)
-        scrollTo("Rechercher une mise à jour")
+        // Paramètres = Column défilante (pas une liste paresseuse) : performScrollTo, pas scrollTo().
+        compose.onNodeWithText("Rechercher une mise à jour").performScrollTo()
         compose.onNodeWithText("dernière vérification : jamais", substring = true).assertExists()
-        scrollTo("Vérifier chaque semaine")
-        compose.onNodeWithText("Vérifier chaque semaine").assertIsOn()
+        compose.onNodeWithText("Vérifier chaque semaine").performScrollTo().assertIsOn()
     }
 
     @Test
