@@ -15,23 +15,40 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 _Changes since the last version._
 
-### Removed
-- "Descriptif des modules de 1re année": its 76 pages are the first 76 of the S1–S8 descriptif (1st to 4th year), which stays; 1.7 MB less in the APK. 18 documents. `(pending)`
+---
+
+## [v1.2.1] — 2026-12-07
+_Adds the update check. From this version on, the app finds the next releases by itself; from v1.0.0 or v1.2.0, install this one by hand once (over the old one: the checklist is kept)._
 
 ### Added
-- Update check: **Paramètres → Mises à jour** button, and an automatic check at startup at most once a week (switch to turn it off). A newer GitHub Release prompts **Mettre à jour** (opens the APK in the browser) / **Plus tard** (that version isn't offered again automatically). Works from the release after v1.0.0. `(pending)`
-- 13 documents in the app and on the site (19 in all): règlement intérieur 2015, charte des examens 2017, modalités de validation, barème and blank answer sheet for QCM, programme 2015 (FM1–FM7), module descriptions (1st year; S1–S8), stage calendar template, FMPC internat/résidanat guides 2021 (médecine, pharmacie). `(pending)`
-- Medicine 4+2 and pharmacy 5+1 "architecture modulaire" tables, transcribed from images into vector PDFs by `scripts/build_architecture.py`; cut-off words completed in grey italics, the illegible S4 stage length left as "…". `(pending)`
-- `index.html` download page, generated from `data/guides.json` + `data/index.json` by `scripts/build_site.py`: APK of the latest release, documents by section, 78 objective PDFs, accent-insensitive search, year filter; `.nojekyll` for GitHub Pages. `(pending)`
-- `check_data.py` now checks `guides.json` (fields, slug ids, byte-exact NFC paths, 25 MB) and fails if `index.html` is stale. `(pending)`
+- Update check: **Paramètres → Mises à jour** button, and an automatic check at startup at most once a week (switch to turn it off). A newer GitHub Release prompts **Mettre à jour** (opens the APK in the browser) / **Plus tard** (that version isn't offered again automatically). `(07c15cf)`
 
 ### Changed
-- **Architectural:** the app now declares the `INTERNET` permission (normal, granted at install, no prompt) for the update check, its only network use: one GET to the GitHub releases API, nothing sent. Debug builds never check automatically. `(pending)`
-- Guides tab grouped by section (`categorie` in `guides.json`); share text names the source faculty (`etablissement`: FMPM by default, FMPC for the Casablanca guides, none for the transcriptions). `(pending)`
-- Charte des examens 8.1 → 2.0 MB and modalités de validation 16.4 → 0.8 MB by stripping Illustrator/Photoshop editing data; every page pixel-identical (MuPDF and Poppler). `(pending)`
+- **Architectural:** the app now declares the `INTERNET` permission (normal, granted at install, no prompt) for the update check, its only network use: one GET to the GitHub releases API, nothing sent. Debug builds never check automatically. `(07c15cf)`
+
+### Removed
+- "Descriptif des modules de 1re année": its 76 pages are the first 76 of the S1–S8 descriptif (1st to 4th year), which stays; 1.7 MB less in the APK. 18 documents. `(cc75954)`
 
 ### Fixed
-- `others/Guide-de-létudiant-FMPM-2024.pdf` was stored with an NFD name while `guides.json` used NFC: byte-exact lookups (web servers, `check_data.py`) missed it. Renamed to NFC. `(pending)`
+- `main` CI failed after PR #5 with `AssertionError at AppSmokeTest.kt:42`: the new Settings test scrolled with the lazy-list helper, but Settings is a plain scrolling `Column`; now `performScrollTo()`. Test-only, the app was unaffected. `(5a31c3f)`
+
+---
+
+## [v1.2.0] — 2026-12-07
+_Section added afterwards with v1.2.1: v1.2.0 was released from `7dac131` (PR #4) before the CHANGELOG had its own heading, so its release notes have no CHANGELOG excerpt._
+
+### Added
+- 13 documents in the app and on the site (19 in all): règlement intérieur 2015, charte des examens 2017, modalités de validation, barème and blank answer sheet for QCM, programme 2015 (FM1–FM7), module descriptions (1st year; S1–S8), stage calendar template, FMPC internat/résidanat guides 2021 (médecine, pharmacie). `(7dac131)`
+- Medicine 4+2 and pharmacy 5+1 "architecture modulaire" tables, transcribed from images into vector PDFs by `scripts/build_architecture.py`; cut-off words completed in grey italics, the illegible S4 stage length left as "…". `(7dac131)`
+- `index.html` download page, generated from `data/guides.json` + `data/index.json` by `scripts/build_site.py`: APK of the latest release, documents by section, 78 objective PDFs, accent-insensitive search, year filter; `.nojekyll` for GitHub Pages. `(7dac131)`
+- `check_data.py` now checks `guides.json` (fields, slug ids, byte-exact NFC paths, 25 MB) and fails if `index.html` is stale. `(7dac131)`
+
+### Changed
+- Guides tab grouped by section (`categorie` in `guides.json`); share text names the source faculty (`etablissement`: FMPM by default, FMPC for the Casablanca guides, none for the transcriptions). `(7dac131)`
+- Charte des examens 8.1 → 2.0 MB and modalités de validation 16.4 → 0.8 MB by stripping Illustrator/Photoshop editing data; every page pixel-identical (MuPDF and Poppler). `(7dac131)`
+
+### Fixed
+- `others/Guide-de-létudiant-FMPM-2024.pdf` was stored with an NFD name while `guides.json` used NFC: byte-exact lookups (web servers, `check_data.py`) missed it. Renamed to NFC. `(7dac131)`
 
 ---
 
@@ -86,7 +103,9 @@ _First release of the Android app, signed with the public key committed in `andr
 
 ---
 
-[Unreleased]: https://github.com/achma-learning/externat-fmpm-docs/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/achma-learning/externat-fmpm-docs/compare/v1.2.1...HEAD
+[v1.2.1]: https://github.com/achma-learning/externat-fmpm-docs/compare/v1.2.0...v1.2.1
+[v1.2.0]: https://github.com/achma-learning/externat-fmpm-docs/compare/v1.0.0...v1.2.0
 [v1.0.0]: https://github.com/achma-learning/externat-fmpm-docs/releases/tag/v1.0.0
 
 ---
