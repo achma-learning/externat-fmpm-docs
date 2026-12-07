@@ -15,6 +15,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 _Changes since the last version._
 
+### Removed
+- "Descriptif des modules de 1re année": its 76 pages are the first 76 of the S1–S8 descriptif (1st to 4th year), which stays; 1.7 MB less in the APK. 18 documents. `(pending)`
+
 ### Added
 - 13 documents in the app and on the site (19 in all): règlement intérieur 2015, charte des examens 2017, modalités de validation, barème and blank answer sheet for QCM, programme 2015 (FM1–FM7), module descriptions (1st year; S1–S8), stage calendar template, FMPC internat/résidanat guides 2021 (médecine, pharmacie). `(pending)`
 - Medicine 4+2 and pharmacy 5+1 "architecture modulaire" tables, transcribed from images into vector PDFs by `scripts/build_architecture.py`; cut-off words completed in grey italics, the illegible S4 stage length left as "…". `(pending)`
