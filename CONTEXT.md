@@ -84,9 +84,9 @@ _Last synced: 2026-12-07 @ 5842a5b + branch claude/gracious-goldberg-kcja6e (18 
 - **Known warnings (harmless today):** the test file uses `createAndroidComposeRule`, deprecated in favor of the `v2` API (which needs explicit test synchronization). Gradle also prints "Deprecated Gradle features… incompatible with Gradle 10", coming from plugins.
 
 ## 7. Current State
-- **Last shipped:** `v1.0.0` released (signed APK + zip on GitHub Releases).
-- **Last merged:** PR #4: new documents grouped by section in the Guides tab, the `index.html` download page (live on GitHub Pages), NFC rename of the 2024 guide.
-- **Working on now:** PR #5: drop the 1st-year descriptif (duplicate of the first 76 pages of the S1–S8 descriptif; 18 documents) and the in-app update check (Settings button + weekly automatic check with accept/later dialog). Takes effect for users from the first release that contains it (the next one after v1.0.0).
+- **Last shipped:** `v1.2.0` (new documents + site, from PR #4). `v1.2.1` (update check, PR #5 + test fix) being released.
+- **Last merged:** PR #5: in-app update check (Settings button + weekly check at startup, Mettre à jour / Plus tard dialog), duplicate 1st-year descriptif dropped (18 documents).
+- **Working on now:** PR #6: fix the Settings smoke test that left `main` red after PR #5, CHANGELOG/RELEASE.md for v1.2.1; then release v1.2.1 from `main`.
 - **Next up:** see `TRAJECTORY.md`.
 
 ## 8. Update Protocol (Verbatim)

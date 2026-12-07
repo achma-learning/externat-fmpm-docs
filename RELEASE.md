@@ -12,12 +12,12 @@ The PDFs and JSON in the repo are not a separate track: they ship inside the APK
 ## Current versions
 | Track | Version | Tag | Date | Download latest | Download exactly this version |
 |---|---|---|---|---|---|
-| Android app | 1.0.0 | `v1.0.0` | _pending_ | [latest release](https://github.com/achma-learning/externat-fmpm-docs/releases/latest) | [`externat-fmpm-1.0.0.apk`](https://github.com/achma-learning/externat-fmpm-docs/releases/download/v1.0.0/externat-fmpm-1.0.0.apk) |
+| Android app | 1.2.1 | `v1.2.1` | 2026-12-07 | [latest release](https://github.com/achma-learning/externat-fmpm-docs/releases/latest) | [`externat-fmpm-1.2.1.apk`](https://github.com/achma-learning/externat-fmpm-docs/releases/download/v1.2.1/externat-fmpm-1.2.1.apk) |
 
 ## Roll back a user
 1. Android refuses an APK with a lower `versionCode` than the installed one, so **uninstall first**. This **erases the checklist, favorites and settings**: there is no export yet.
 2. Download the older `.apk` from its release page (pinned link: `…/releases/download/<tag>/externat-fmpm-<version>.apk`) and install it.
-3. Nothing auto-updates (no store, no update check), so the rollback sticks.
+3. From v1.2.1 the app checks for updates weekly and will offer the newer release again: tap **Plus tard** once (that version is then not offered automatically again) or turn off **Paramètres → Mises à jour → Vérifier chaque semaine**. v1.0.0 and v1.2.0 have no update check.
 
 Also: an APK signed with a different key can't be installed over the current one either. All releases use the repo key, so this only concerns APKs from other sources (or debug builds).
 
@@ -29,6 +29,7 @@ Also: an APK signed with a different key can't be installed over the current one
 **Easiest:** ask Claude Code "release v1.0.1" (or the next version). It does the steps below.
 
 🤖 Agent mode, through CI. No tag push is needed (Claude Code cloud sessions can't push tags): the workflow creates the tag itself.
+0. The update check in the app (from v1.2.1) reads the latest non-pre-release Release and its first `.apk` asset: keep the asset name ending in `.apk`.
 1. Move CHANGELOG `[Unreleased]` → `## [vX.Y.Z] — YYYY-MM-DD` (the workflow copies that section into the release notes) and merge to `main`; CI green on `main`.
 2. Start the **Android** workflow manually on `main` with input `version` = `X.Y.Z`: GitHub → Actions → Android → **Run workflow** (or Claude Code's GitHub Actions tool). Pushing a tag `vX.Y.Z` from a terminal does the same.
 3. The workflow builds and signs the APK, zips it with `README-installation.txt`, and runs `gh release create vX.Y.Z --target <main sha>` with SHA-256 sums. A version with a hyphen (`1.1.0-beta.1`) becomes a **pre-release**. A manual run from another branch, or with a malformed version, fails on purpose.
@@ -46,7 +47,9 @@ Manual fallback (🧭): GitHub → Actions → Android → the tag's run → art
 Newest first.
 | Date | Tag | Commit | Files | Notes |
 |---|---|---|---|---|
-| _pending_ | `v1.0.0` | _pending_ | `.apk`, `.zip` | first release, public repo key |
+| 2026-12-07 | `v1.2.1` | _pending_ | `.apk`, `.zip` | update check (weekly + Settings button), 18 documents |
+| 2026-12-07 | `v1.2.0` | `7dac131` | `.apk`, `.zip` | 13 new documents grouped by section, download site |
+| 2026-10-24 | `v1.0.0` | `5842a5b` | `.apk`, `.zip` | first release, public repo key |
 
 ---
 
