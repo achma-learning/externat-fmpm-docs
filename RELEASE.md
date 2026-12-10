@@ -47,7 +47,8 @@ Manual fallback (🧭): GitHub → Actions → Android → the tag's run → art
 Newest first.
 | Date | Tag | Commit | Files | Notes |
 |---|---|---|---|---|
-| 2026-12-07 | `v1.2.1` | _pending_ | `.apk`, `.zip` | update check (weekly + Settings button), 18 documents |
+| 2026-12-10 | `v1.2.3` | `5de31e9` | `.apk`, `.zip` | 8 new documents (simulation, guide de l'étudiant 2020, ECOS, stage), 26 documents |
+| 2026-12-07 | `v1.2.1` | `21f88ed` | `.apk`, `.zip` | update check (weekly + Settings button), 18 documents |
 | 2026-12-07 | `v1.2.0` | `7dac131` | `.apk`, `.zip` | 13 new documents grouped by section, download site |
 | 2026-10-24 | `v1.0.0` | `5842a5b` | `.apk`, `.zip` | first release, public repo key |
 

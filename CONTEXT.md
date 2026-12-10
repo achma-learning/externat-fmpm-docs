@@ -85,10 +85,9 @@ _Last synced: 2026-12-10 @ 21f88ed + branch claude/dreamy-curie-x1nzcd (28 docum
 - **Known warnings (harmless today):** the test file uses `createAndroidComposeRule`, deprecated in favor of the `v2` API (which needs explicit test synchronization). Gradle also prints "Deprecated Gradle features… incompatible with Gradle 10", coming from plugins.
 
 ## 7. Current State
-- **Last shipped:** `v1.2.0` (new documents + site, from PR #4). `v1.2.1` (update check, PR #5 + test fix) being released.
-- **Last merged:** PR #5: in-app update check (Settings button + weekly check at startup, Mettre à jour / Plus tard dialog), duplicate 1st-year descriptif dropped (18 documents).
-- **Last merged (2):** PR #6: Settings smoke test fix, CHANGELOG/RELEASE.md for v1.2.1.
-- **Working on now:** branch `claude/dreamy-curie-x1nzcd`: 2 simulation documents (CSI-2S) in a new "Simulation médicale" category, + 8 more (student guide 2020, projet décanal 2019-2023, ECOS guide, written-exam procedure, stage charter/referential/referents/carnet): 28 documents, in `[Unreleased]` (PR #7).
+- **Last shipped:** `v1.2.3` (2026-12-10, `5de31e9`): PR #7, 8 new documents (simulation, student guide 2020, ECOS guide, stage documents), 26 documents.
+- **Last merged:** PR #7 (the 8 documents above).
+- **Working on now:** *Projet décanal 2019-2023* + *Organisation et déroulement des examens écrits* (28 documents), in `[Unreleased]`; they missed v1.2.3.
 - **Next up:** see `TRAJECTORY.md`.
 
 ## 8. Update Protocol (Verbatim)
