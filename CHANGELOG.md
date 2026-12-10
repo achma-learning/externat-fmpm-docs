@@ -16,6 +16,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 _Changes since the last version._
 
 ### Added
+- 2 more documents (28 in all): *Projet décanal 2019-2023* (227 pages, 11.9 MB; re-saving gains nothing) in Guides de la faculté; *Organisation et déroulement des examens écrits* in Règlements et examens. They missed v1.2.3: PR #7 was merged before they were pushed.
+
+---
+
+## [v1.2.3] — 2026-12-10 ✅ `5de31e9`
+_8 new documents (26 in all), from PR #7._
+
+### Added
 - New **Simulation médicale** section (app Guides tab + download page), 2 FMPM documents on the simulation centre CSI-2S: *Guide Simulation* (44 pages) and *Simulation médicale à la FMPM* (3 pages, the teaching project). Two other uploads (*Centre de simulation CSI-2S* presentation, *L'enseignement par simulation à la FMPM*) were left out: they repeat pages 27–40 of the Guide (same 2017-2018 review). Two of the uploaded files were the same *Guide Simulation* (identical bytes): added once. The Illustrator guide has no editor bloat (re-saving saves < 1 KB): kept as-is.
 - 6 more documents (26 in all): *Guide de l'étudiant 2020* (3rd edition) in Guides de la faculté; *Charte du stage hospitalier*, *Référentiel du stage hospitalier*, *Chefs de service et référents de stage*, *Carnet de stage 2015* in Guides de stage; *Guide de l'ECOS* (2016) in Règlements et examens.
 - *Guide de l'ECOS* came in at 40 MB, over the 25 MB limit: its text is drawn as vector outlines (no text layer), stored by Quartz with 4-decimal coordinates. Rounding path coordinates to 0.1 pt (colours to 3 decimals) brings it to 15.9 MB, still vector, renders identical (0.004 % of pixels differ at 200 dpi). Not searchable, as in the original.

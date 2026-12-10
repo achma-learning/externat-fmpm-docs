@@ -51,7 +51,7 @@ app/src/main/java/io/github/achmalearning/externat/
 ```
 
 - **Catalogue** : `data/index.json` (78 PDF), `data/objectifs.json` (texte des objectifs),
-  `data/guides.json` (26 guides et documents, `categorie` = rubrique, `etablissement` = faculté citée au partage) sont lus une fois au démarrage ; l'écran de démarrage reste affiché
+  `data/guides.json` (28 guides et documents, `categorie` = rubrique, `etablissement` = faculté citée au partage) sont lus une fois au démarrage ; l'écran de démarrage reste affiché
   le temps de les charger.
 - **Checklist** : un `Set<String>` d'`id` d'objectifs dans DataStore. Les `id`
   (`cardiologie:2022:3A:01`) sont stables : la checklist survit aux redémarrages et aux mises à jour
