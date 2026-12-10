@@ -6,7 +6,7 @@ A native Android app, **"Externat FMPM"**, for my personal phone and tablet. It 
 
 **Done when:**
 - [ ] Installs and runs on Android 7 → latest, phone and tablet, portrait and landscape, light and dark; works in airplane mode and asks for no permissions (only the normal `INTERNET` one, used by the update check).
-- [ ] All 78 objective PDFs and 28 guides/documents open, share to WhatsApp and save via "Enregistrer".
+- [ ] All 78 objective PDFs and 26 guides/documents open, share to WhatsApp and save via "Enregistrer".
 - [ ] Filters, name search and accent-insensitive full-text search work; checklist, favorites and recents survive restarts **and app updates** (same repo key).
 - [ ] CI produces the APK artifact; a `v*` tag produces a Release with `.apk` + `.zip`.
 - [ ] No committed file ≥ 25 MB; no APK in git (only the public release key is committed, on purpose).
