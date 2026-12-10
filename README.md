@@ -2,7 +2,7 @@
 
 > Les objectifs de stage hospitalier de la FMPM (Marrakech), découpés par spécialité et par année, et une appli Android pour les cocher hors ligne.
 
-**Tout télécharger depuis un navigateur :** la page [`index.html`](index.html) liste l'APK, les 22 guides et documents et les 78 PDF d'objectifs (voir [Site de téléchargement](#site-de-téléchargement)).
+**Tout télécharger depuis un navigateur :** la page [`index.html`](index.html) liste l'APK, les 28 guides et documents et les 78 PDF d'objectifs (voir [Site de téléchargement](#site-de-téléchargement)).
 
 **Démarrage rapide :** 1. télécharger `externat-fmpm-X.Y.Z.apk` dans [Releases](../../releases) · 2. l'ouvrir sur le téléphone et autoriser « sources inconnues » · 3. choisir une spécialité, cocher ses objectifs.
 
@@ -12,7 +12,7 @@ _TODO : ajouter une capture d'écran (liste des spécialités + checklist)._
 
 Les objectifs de stage sont noyés dans deux longs guides PDF : le **guide de stage hospitalier 2022** et l'**ancien guide**. Ce dépôt les découpe en un PDF par service, par année et par version (78 fichiers, 43 spécialités), en extrait le texte, et l'application Android **Externat FMPM** les rend consultables partout : checklist par objectif, recherche dans le texte, PDF, partage WhatsApp. Elle fonctionne **sans internet** : tout le contenu est dans l'APK, rien ne sort du téléphone. Seule connexion : une fois par semaine (désactivable), elle demande à GitHub s'il existe une nouvelle version et propose de la télécharger.
 
-Elle embarque aussi 22 guides et documents, classés par rubrique : guides de la faculté (étudiant 2024 et 2015, résident et interne 2017, thésard 2015), guides de stage (2022, ancienne version, calendrier des stages), règlements et examens (règlement intérieur 2015, charte des examens 2017, modalités de validation, barème et feuille de réponses QCM), programmes des études (réforme 2015, descriptif des modules de S1 à S8 (1re à 4e année), architecture modulaire médecine 4+2 et pharmacie 5+1), simulation médicale (Guide Simulation, présentation du centre CSI-2S, enseignement par simulation, projet de simulation médicale) et les deux guides des concours d'internat et de résidanat 2021 de la **FMPC (Casablanca)**.
+Elle embarque aussi 28 guides et documents, classés par rubrique : guides de la faculté (étudiant 2024, 2020 et 2015, résident et interne 2017, thésard 2015), guides de stage (2022, ancienne version, calendrier des stages, charte et référentiel du stage, chefs de service et référents, carnet de stage 2015), règlements et examens (règlement intérieur 2015, charte des examens 2017, guide de l'ECOS, modalités de validation, barème et feuille de réponses QCM), programmes des études (réforme 2015, descriptif des modules de S1 à S8 (1re à 4e année), architecture modulaire médecine 4+2 et pharmacie 5+1), simulation médicale (Guide Simulation, présentation du centre CSI-2S, enseignement par simulation, projet de simulation médicale) et les deux guides des concours d'internat et de résidanat 2021 de la **FMPC (Casablanca)**.
 
 ## Installer et lancer
 
