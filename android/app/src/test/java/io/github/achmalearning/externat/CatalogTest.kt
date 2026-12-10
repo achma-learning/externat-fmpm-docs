@@ -52,7 +52,7 @@ class CatalogTest {
     fun parsesIndexAndObjectifs() {
         assertEquals(78, catalog.entries.size)
         assertEquals(43, catalog.specialites.size)
-        assertEquals(18, catalog.guides.size)
+        assertEquals(26, catalog.guides.size)
         assertTrue(catalog.objectifs.size > 1000)
         assertEquals(catalog.objectifs.size, catalog.objectifs.map { it.id }.toSet().size)
         // Chaque objectif appartient à une entrée de index.json.
@@ -73,6 +73,7 @@ class CatalogTest {
                 "Guides de stage",
                 "Règlements et examens",
                 "Programmes des études",
+                "Simulation médicale",
                 "Concours d'internat et de résidanat",
             ),
             catalog.guidesByCategorie.keys.toList(),

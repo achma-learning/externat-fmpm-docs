@@ -1,5 +1,5 @@
 # Externat FMPM — AI Context File
-_Last synced: 2026-12-07 @ 5842a5b + branch claude/gracious-goldberg-kcja6e (18 documents, download page)_
+_Last synced: 2026-12-10 @ 21f88ed + branch claude/dreamy-curie-x1nzcd (26 documents, download page)_
 
 ## 1. What This Is (Plain English)
 - **In one sentence:** a pocket library for Marrakech medical students. It holds the official hospital-internship objectives, cut by specialty and year, plus the faculty's guides, and an Android app that shows them offline with a tick-box checklist.
@@ -33,7 +33,7 @@ _Last synced: 2026-12-07 @ 5842a5b + branch claude/gracious-goldberg-kcja6e (18 
 - `scripts/build_objectives.py` — cuts the guides into `objective par specialite/`, rewrites `data/index.json` and the README table between `<!-- TABLE:START -->` / `<!-- TABLE:END -->`.
 - `scripts/build_app_data.py` — docx → `data/objectifs.json` + `data/objectifs_report.md`. Watch out: the heading → specialty maps (`HEADINGS_2022`, `HEADINGS_OLD`, `SWITCH_OLD`) are hand-written.
 - `scripts/check_data.py` — CI sanity check (files exist, IDs unique, objectives match entries).
-- `data/guides.json` — the 18 guides/documents shipped in the app and listed on the site. `categorie` = section in the Guides tab (order of first appearance); `etablissement` = faculty named when sharing (default `FMPM`, `FMPC (Casablanca)`, or `""` when unknown).
+- `data/guides.json` — the 26 guides/documents shipped in the app and listed on the site. `categorie` = section in the Guides tab (order of first appearance); `etablissement` = faculty named when sharing (default `FMPM`, `FMPC (Casablanca)`, or `""` when unknown).
 - `scripts/build_site.py` — generates root `index.html` (download page) from `guides.json` + `index.json`. Stdlib only, deterministic; `check_data.py` fails if the page is stale. `.nojekyll` lets GitHub Pages serve files as-is.
 - `scripts/build_architecture.py` — source text of the two "architecture modulaire" tables transcribed from images; prints them to PDF with headless Chrome. Edit cells there, never the PDFs.
 - `android/app/build.gradle.kts` — build config + `CopyAppContentTask`, which copies repo PDFs/JSON into generated assets with ASCII names.
@@ -79,6 +79,7 @@ _Last synced: 2026-12-07 @ 5842a5b + branch claude/gracious-goldberg-kcja6e (18 
   - `android/distribution/README-installation.txt`: goes into the release zip.
   - `CLAUDE.md`: pointer to this file.
 - **Editor bloat in PDFs:** Illustrator/Photoshop exports can carry their editing copy in `/PieceInfo` (Charte des examens was 8 MB, modalités 16 MB). Strip it with PyMuPDF (`xref_set_key(page, "PieceInfo", "null")`, `save(garbage=4, deflate=True)`) and compare renders. Re-saving iLovePDF files makes them bigger: keep those as-is.
+- **Outlined-text PDFs (ECOS guide):** InDesign → Quartz exports with text as vector paths are huge (40 MB). Round content-stream path coordinates to 0.1 pt and keep colour operands at ≥ 3 decimals (rounding `rg` values to 1 decimal changes colours); compare renders. Don't rasterize what can stay vector.
 - **Transcribed tables:** `{{…}}` in `build_architecture.py` = word completed where the source image was cut (grey italics in the PDF); "…" = illegible (pharmacy S4 stage length). Never fill these in by guess.
 - **Update check depends on release shape:** it reads the latest *non-pre-release* GitHub Release, strips `v` from the tag and takes the first `.apk` asset. Renaming the asset to something not ending in `.apk`, or publishing without one, silently means "no update". Debug builds never auto-check (`BuildConfig.AUTO_UPDATE_CHECK`), so Robolectric tests stay offline.
 - **Known warnings (harmless today):** the test file uses `createAndroidComposeRule`, deprecated in favor of the `v2` API (which needs explicit test synchronization). Gradle also prints "Deprecated Gradle features… incompatible with Gradle 10", coming from plugins.
@@ -86,7 +87,8 @@ _Last synced: 2026-12-07 @ 5842a5b + branch claude/gracious-goldberg-kcja6e (18 
 ## 7. Current State
 - **Last shipped:** `v1.2.0` (new documents + site, from PR #4). `v1.2.1` (update check, PR #5 + test fix) being released.
 - **Last merged:** PR #5: in-app update check (Settings button + weekly check at startup, Mettre à jour / Plus tard dialog), duplicate 1st-year descriptif dropped (18 documents).
-- **Working on now:** PR #6: fix the Settings smoke test that left `main` red after PR #5, CHANGELOG/RELEASE.md for v1.2.1; then release v1.2.1 from `main`.
+- **Last merged (2):** PR #6: Settings smoke test fix, CHANGELOG/RELEASE.md for v1.2.1.
+- **Working on now:** branch `claude/dreamy-curie-x1nzcd`: 2 simulation documents (CSI-2S) in a new "Simulation médicale" category, + 6 more (student guide 2020, ECOS guide, stage charter/referential/referents/carnet): 26 documents, in `[Unreleased]` (PR #7).
 - **Next up:** see `TRAJECTORY.md`.
 
 ## 8. Update Protocol (Verbatim)
