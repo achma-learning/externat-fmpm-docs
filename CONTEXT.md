@@ -1,5 +1,5 @@
 # Externat FMPM — AI Context File
-_Last synced: 2026-12-07 @ 5842a5b + branch claude/gracious-goldberg-kcja6e (18 documents, download page)_
+_Last synced: 2026-12-10 @ 21f88ed + branch claude/dreamy-curie-x1nzcd (22 documents, download page)_
 
 ## 1. What This Is (Plain English)
 - **In one sentence:** a pocket library for Marrakech medical students. It holds the official hospital-internship objectives, cut by specialty and year, plus the faculty's guides, and an Android app that shows them offline with a tick-box checklist.
@@ -33,7 +33,7 @@ _Last synced: 2026-12-07 @ 5842a5b + branch claude/gracious-goldberg-kcja6e (18 
 - `scripts/build_objectives.py` — cuts the guides into `objective par specialite/`, rewrites `data/index.json` and the README table between `<!-- TABLE:START -->` / `<!-- TABLE:END -->`.
 - `scripts/build_app_data.py` — docx → `data/objectifs.json` + `data/objectifs_report.md`. Watch out: the heading → specialty maps (`HEADINGS_2022`, `HEADINGS_OLD`, `SWITCH_OLD`) are hand-written.
 - `scripts/check_data.py` — CI sanity check (files exist, IDs unique, objectives match entries).
-- `data/guides.json` — the 18 guides/documents shipped in the app and listed on the site. `categorie` = section in the Guides tab (order of first appearance); `etablissement` = faculty named when sharing (default `FMPM`, `FMPC (Casablanca)`, or `""` when unknown).
+- `data/guides.json` — the 22 guides/documents shipped in the app and listed on the site. `categorie` = section in the Guides tab (order of first appearance); `etablissement` = faculty named when sharing (default `FMPM`, `FMPC (Casablanca)`, or `""` when unknown).
 - `scripts/build_site.py` — generates root `index.html` (download page) from `guides.json` + `index.json`. Stdlib only, deterministic; `check_data.py` fails if the page is stale. `.nojekyll` lets GitHub Pages serve files as-is.
 - `scripts/build_architecture.py` — source text of the two "architecture modulaire" tables transcribed from images; prints them to PDF with headless Chrome. Edit cells there, never the PDFs.
 - `android/app/build.gradle.kts` — build config + `CopyAppContentTask`, which copies repo PDFs/JSON into generated assets with ASCII names.
@@ -86,7 +86,8 @@ _Last synced: 2026-12-07 @ 5842a5b + branch claude/gracious-goldberg-kcja6e (18 
 ## 7. Current State
 - **Last shipped:** `v1.2.0` (new documents + site, from PR #4). `v1.2.1` (update check, PR #5 + test fix) being released.
 - **Last merged:** PR #5: in-app update check (Settings button + weekly check at startup, Mettre à jour / Plus tard dialog), duplicate 1st-year descriptif dropped (18 documents).
-- **Working on now:** PR #6: fix the Settings smoke test that left `main` red after PR #5, CHANGELOG/RELEASE.md for v1.2.1; then release v1.2.1 from `main`.
+- **Last merged (2):** PR #6: Settings smoke test fix, CHANGELOG/RELEASE.md for v1.2.1.
+- **Working on now:** branch `claude/dreamy-curie-x1nzcd`: 4 simulation documents (CSI-2S) in a new "Simulation médicale" category (22 documents), in `[Unreleased]`.
 - **Next up:** see `TRAJECTORY.md`.
 
 ## 8. Update Protocol (Verbatim)

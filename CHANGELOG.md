@@ -15,6 +15,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 _Changes since the last version._
 
+### Added
+- New **Simulation médicale** section (app Guides tab + download page), 4 FMPM documents on the simulation centre CSI-2S: *Guide Simulation* (44 pages), *Centre de simulation CSI-2S* (presentation), *L'enseignement par simulation à la FMPM* (2017-2018 review), *Simulation médicale à la FMPM* (the teaching project). 22 documents. Two of the uploaded files were the same *Guide Simulation* (identical bytes): added once. The Illustrator guide has no editor bloat (re-saving saves < 1 KB): kept as-is.
+
 ---
 
 ## [v1.2.1] — 2026-12-07
