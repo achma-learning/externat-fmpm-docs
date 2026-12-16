@@ -1,5 +1,5 @@
 # Externat FMPM — AI Context File
-_Last synced: 2026-12-16 @ f3d2422 + branch claude/blissful-ritchie-tl42st (47 documents: résidanat sections)_
+_Last synced: 2026-12-16 @ f3d2422 (PR #9 merged: 47 documents, résidanat sections)_
 
 ## 1. What This Is (Plain English)
 - **In one sentence:** a pocket library for Marrakech medical students. It holds the official hospital-internship objectives, cut by specialty and year, plus the faculty's guides, and an Android app that shows them offline with a tick-box checklist.
@@ -87,8 +87,8 @@ _Last synced: 2026-12-16 @ f3d2422 + branch claude/blissful-ritchie-tl42st (47 d
 
 ## 7. Current State
 - **Last shipped:** `v1.2.3` (2026-12-10, `5de31e9`): PR #7, 8 new documents (simulation, student guide 2020, ECOS guide, stage documents), 26 documents.
-- **Last merged:** PR #8 (*Projet décanal 2019-2023* + *Organisation et déroulement des examens écrits*, 28 documents, in `[Unreleased]`).
-- **Working on now:** 19 résidanat documents from the faculty's *Formation spécialisante médecine* page (47 documents, 3 new sections mirroring the page), branch `claude/blissful-ritchie-tl42st`, in `[Unreleased]`. Not yet released.
+- **Last merged:** PR #9: 19 résidanat documents from the faculty's *Formation spécialisante médecine* page, 3 new sections mirroring it (the 2017 resident guide moved into the first one); with PR #8 (*Projet décanal*, *Organisation des examens écrits*): 47 documents, all in `[Unreleased]`.
+- **Working on now:** nothing open. Next release (v1.2.4) would ship the 21 unreleased documents.
 - **Next up:** see `TRAJECTORY.md`.
 
 ## 8. Update Protocol (Verbatim)
