@@ -17,6 +17,13 @@ _Changes since the last version._
 
 ### Added
 - 2 more documents (28 in all): *Projet décanal 2019-2023* (227 pages, 11.9 MB; re-saving gains nothing) in Guides de la faculté; *Organisation et déroulement des examens écrits* in Règlements et examens. They missed v1.2.3: PR #7 was merged before they were pushed.
+- 19 documents from the faculty page *Formation spécialisante médecine* (fmpm.uca.ma, `page_id=5266`), 47 in all, in three new sections that mirror the page:
+  - **Formation spécialisante (résidanat)**: accès et durée (internat, résidanat), spécialités disponibles (2024), formation du résident. The page's *Guide de Résident* line has no link; it is the *Guide du résident et de l'interne 2017* the repo already ships (the copy the owner uploaded has the same bytes), so that entry moved from Guides de la faculté to this section, 4th as on the page. Same id: favorites and recents keep pointing to it.
+  - **Résidanat : documents administratifs**: circulaire conjointe n° 031 (2013) on residency administration (ministries, share text names no faculty), attestation, dossier de stage, 7 stage request forms (chirurgie, biologie, médecine, pédiatrie, militaires, Casablanca/Rabat, étranger < 6 mois), congés, pièces for the 1st-year exam and the DSM.
+  - **Collège des spécialités** (2018): présentation, charte, réflexions sur la formation du résident.
+  - Checked: all 19 files are byte-identical to a second download, open and render, and each matches its link label on the page.
+  - *Spécialités disponibles* is the file already in the repo but unused (`liste-specialites-fmpm-2024.pdf`, same bytes as the site's): renamed and now shipped, which reverses T023.
+  - Files are kept as downloaded (all < 130 KB). The forms, the circulaire and the 1st-year exam note are scans without a text layer; the congés / attestation / DSM notes have OCR with garbled letterheads. The site's three WordPress uploads 404 with the link as written (NFC): the server stores them NFD.
 
 ---
 

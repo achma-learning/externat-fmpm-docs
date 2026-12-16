@@ -1,5 +1,5 @@
 # Externat FMPM — AI Context File
-_Last synced: 2026-12-10 @ 21f88ed + branch claude/dreamy-curie-x1nzcd (28 documents, download page)_
+_Last synced: 2026-12-16 @ f3d2422 (PR #9 merged: 47 documents, résidanat sections)_
 
 ## 1. What This Is (Plain English)
 - **In one sentence:** a pocket library for Marrakech medical students. It holds the official hospital-internship objectives, cut by specialty and year, plus the faculty's guides, and an Android app that shows them offline with a tick-box checklist.
@@ -33,7 +33,7 @@ _Last synced: 2026-12-10 @ 21f88ed + branch claude/dreamy-curie-x1nzcd (28 docum
 - `scripts/build_objectives.py` — cuts the guides into `objective par specialite/`, rewrites `data/index.json` and the README table between `<!-- TABLE:START -->` / `<!-- TABLE:END -->`.
 - `scripts/build_app_data.py` — docx → `data/objectifs.json` + `data/objectifs_report.md`. Watch out: the heading → specialty maps (`HEADINGS_2022`, `HEADINGS_OLD`, `SWITCH_OLD`) are hand-written.
 - `scripts/check_data.py` — CI sanity check (files exist, IDs unique, objectives match entries).
-- `data/guides.json` — the 28 guides/documents shipped in the app and listed on the site. `categorie` = section in the Guides tab (order of first appearance); `etablissement` = faculty named when sharing (default `FMPM`, `FMPC (Casablanca)`, or `""` when unknown).
+- `data/guides.json` — the 47 guides/documents shipped in the app and listed on the site. `categorie` = section in the Guides tab (order of first appearance); `etablissement` = faculty named when sharing (default `FMPM`, `FMPC (Casablanca)`, or `""` when unknown).
 - `scripts/build_site.py` — generates root `index.html` (download page) from `guides.json` + `index.json`. Stdlib only, deterministic; `check_data.py` fails if the page is stale. `.nojekyll` lets GitHub Pages serve files as-is.
 - `scripts/build_architecture.py` — source text of the two "architecture modulaire" tables transcribed from images; prints them to PDF with headless Chrome. Edit cells there, never the PDFs.
 - `android/app/build.gradle.kts` — build config + `CopyAppContentTask`, which copies repo PDFs/JSON into generated assets with ASCII names.
@@ -62,6 +62,7 @@ _Last synced: 2026-12-10 @ 21f88ed + branch claude/dreamy-curie-x1nzcd (28 docum
 ## 6. Fragile Bits & Landmines
 - **Objective IDs are positional** (`cardiologie:2022:3A:01` = 1st objective of that entry). Inserting or removing an objective in a docx shifts later IDs, so already-ticked boxes move to the wrong objective. Prefer appending.
 - **Signing key = update path.** Android only updates an app with an APK signed by the same key. All releases are signed with the public repo key (`android/signing/`, password in `build.gradle.kts`, public on purpose). Replacing or regenerating that key forces every user to uninstall, and the checklist is lost. Accepted trade-off: anyone can sign an "update" with it.
+- **fmpm.uca.ma downloads:** WordPress uploads (`/wp-content/uploads/…`) with accents 404 when fetched as linked (NFC); request the NFD-encoded URL. The `wd.fmpm.uca.ma` files are plain ASCII names.
 - **Accented file names:** every tracked path is NFC (the 2024 student guide was NFD until 2026-12; renamed). Web servers (GitHub Pages) match bytes, so an NFD file 404s from `index.html`: `check_data.py` now rejects any `fichier` that isn't found byte-exactly. The Gradle copy task still tolerates NFD (`resolve()` in `build.gradle.kts`). The JVM needs a UTF-8 locale on Linux (symptom: `Failed to create MD5 hash for file … th��sard`).
 - **`build_app_data.py` heuristics:**
   - a line ending with ":" becomes the sub-header of the lines after it;
@@ -86,8 +87,8 @@ _Last synced: 2026-12-10 @ 21f88ed + branch claude/dreamy-curie-x1nzcd (28 docum
 
 ## 7. Current State
 - **Last shipped:** `v1.2.3` (2026-12-10, `5de31e9`): PR #7, 8 new documents (simulation, student guide 2020, ECOS guide, stage documents), 26 documents.
-- **Last merged:** PR #7 (the 8 documents above).
-- **Working on now:** *Projet décanal 2019-2023* + *Organisation et déroulement des examens écrits* (28 documents), in `[Unreleased]`; they missed v1.2.3.
+- **Last merged:** PR #9: 19 résidanat documents from the faculty's *Formation spécialisante médecine* page, 3 new sections mirroring it (the 2017 resident guide moved into the first one); with PR #8 (*Projet décanal*, *Organisation des examens écrits*): 47 documents, all in `[Unreleased]`.
+- **Working on now:** nothing open. Next release (v1.2.4) would ship the 21 unreleased documents.
 - **Next up:** see `TRAJECTORY.md`.
 
 ## 8. Update Protocol (Verbatim)

@@ -52,7 +52,7 @@ class CatalogTest {
     fun parsesIndexAndObjectifs() {
         assertEquals(78, catalog.entries.size)
         assertEquals(43, catalog.specialites.size)
-        assertEquals(28, catalog.guides.size)
+        assertEquals(47, catalog.guides.size)
         assertTrue(catalog.objectifs.size > 1000)
         assertEquals(catalog.objectifs.size, catalog.objectifs.map { it.id }.toSet().size)
         // Chaque objectif appartient à une entrée de index.json.
@@ -75,6 +75,9 @@ class CatalogTest {
                 "Programmes des études",
                 "Simulation médicale",
                 "Concours d'internat et de résidanat",
+                "Formation spécialisante (résidanat)",
+                "Résidanat : documents administratifs",
+                "Collège des spécialités",
             ),
             catalog.guidesByCategorie.keys.toList(),
         )
@@ -93,6 +96,11 @@ class CatalogTest {
         assertEquals(
             "Architecture modulaire : Docteur en médecine (4 + 2)\nvia Externat FMPM",
             catalog.guide("architecture-medecine")!!.shareText(),
+        )
+        // Circulaire ministérielle : aucune faculté citée.
+        assertEquals(
+            "Circulaire n° 031 (2013) : gestion administrative du résidanat\nvia Externat FMPM",
+            catalog.guide("circulaire-gestion-residanat-2013")!!.shareText(),
         )
     }
 
