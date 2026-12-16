@@ -111,10 +111,13 @@ class AppSmokeTest {
         scrollTo("Règlements et examens")
         scrollTo("Charte des examens 2017")
         compose.onNodeWithText("Charte des examens 2017").assertExists()
-        // Dernière rubrique, dernier document : toute la liste est atteignable.
         scrollTo("Concours d'internat et de résidanat")
         scrollTo("Guide des concours d'internat et de résidanat (pharmacie)")
         compose.onNodeWithText("Guide des concours d'internat et de résidanat (pharmacie)").assertExists()
+        // Dernière rubrique, dernier document : toute la liste est atteignable.
+        scrollTo("Collège des spécialités")
+        scrollTo("Réflexions du collège sur la formation du résident")
+        compose.onNodeWithText("Réflexions du collège sur la formation du résident").assertExists()
     }
 
     @Test
