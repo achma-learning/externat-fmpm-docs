@@ -1,5 +1,5 @@
 # Externat FMPM — AI Context File
-_Last synced: 2026-12-17 @ 8ec475f (+ branch: 53 documents, Règlements et normes zip)_
+_Last synced: 2026-12-17 @ 5bb6461 (PR #10 merged; v1.2.4 release: 53 documents)_
 
 ## 1. What This Is (Plain English)
 - **In one sentence:** a pocket library for Marrakech medical students. It holds the official hospital-internship objectives, cut by specialty and year, plus the faculty's guides, and an Android app that shows them offline with a tick-box checklist.
@@ -86,9 +86,8 @@ _Last synced: 2026-12-17 @ 8ec475f (+ branch: 53 documents, Règlements et norme
 - **Known warnings (harmless today):** the test file uses `createAndroidComposeRule`, deprecated in favor of the `v2` API (which needs explicit test synchronization). Gradle also prints "Deprecated Gradle features… incompatible with Gradle 10", coming from plugins.
 
 ## 7. Current State
-- **Last shipped:** `v1.2.3` (2026-12-10, `5de31e9`): PR #7, 8 new documents (simulation, student guide 2020, ECOS guide, stage documents), 26 documents.
-- **Last merged:** PR #9: 19 résidanat documents from the faculty's *Formation spécialisante médecine* page, 3 new sections mirroring it (the 2017 resident guide moved into the first one); with PR #8 (*Projet décanal*, *Organisation des examens écrits*).
-- **Working on now:** branch `claude/beautiful-hopper-6ip8qd`: 6 documents from an uploaded *Règlements et normes* zip (règlement intérieur 2024, règlement des études et des évaluations, règlement des évaluations 2024, charte des thèses 2024, cahier des normes pédagogiques nationales 2015, formation initiale 2024): 53 documents, 27 in `[Unreleased]`. Next release (v1.2.4) would ship them.
+- **Last shipped:** `v1.2.4` (2026-12-17): 27 new documents since v1.2.3 (PR #8 projet décanal + examens écrits, PR #9 résidanat sections, PR #10 Règlements et normes zip), 53 documents.
+- **Working on now:** nothing open.
 - **Next up:** see `TRAJECTORY.md`.
 
 ## 8. Update Protocol (Verbatim)

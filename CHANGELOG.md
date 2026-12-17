@@ -15,6 +15,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 _Changes since the last version._
 
+---
+
+## [v1.2.4] — 2026-12-17
+_27 new documents (53 in all), from PRs #8, #9 and #10. No app code change._
+
 ### Added
 - 6 documents from an uploaded *Règlements et normes* zip, 53 in all. Règlements et examens: *Règlement intérieur 2024* (before the 2015 one), *Règlement des études et des évaluations* (2017), *Règlement des évaluations 2024*, *Charte des thèses 2024*, *Cahier des normes pédagogiques nationales* (CNCES 2015, harmonized 2017; national, so the share text names no faculty). Programmes des études: *Formation initiale en médecine (2024)*. Years come from the documents and their PDF creation dates. Files kept as uploaded (all < 650 KB, text layer present).
   - Not added, already shipped with the same bytes: the zip's *Charte des examens 2017* and *Référentiel du stage hospitalier*, and the uploaded *Carnet de stage 2015*.
