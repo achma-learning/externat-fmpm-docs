@@ -1,5 +1,5 @@
 # Externat FMPM — AI Context File
-_Last synced: 2026-12-16 @ f3d2422 (PR #9 merged: 47 documents, résidanat sections)_
+_Last synced: 2026-12-17 @ 8ec475f (+ branch: 53 documents, Règlements et normes zip)_
 
 ## 1. What This Is (Plain English)
 - **In one sentence:** a pocket library for Marrakech medical students. It holds the official hospital-internship objectives, cut by specialty and year, plus the faculty's guides, and an Android app that shows them offline with a tick-box checklist.
@@ -33,7 +33,7 @@ _Last synced: 2026-12-16 @ f3d2422 (PR #9 merged: 47 documents, résidanat secti
 - `scripts/build_objectives.py` — cuts the guides into `objective par specialite/`, rewrites `data/index.json` and the README table between `<!-- TABLE:START -->` / `<!-- TABLE:END -->`.
 - `scripts/build_app_data.py` — docx → `data/objectifs.json` + `data/objectifs_report.md`. Watch out: the heading → specialty maps (`HEADINGS_2022`, `HEADINGS_OLD`, `SWITCH_OLD`) are hand-written.
 - `scripts/check_data.py` — CI sanity check (files exist, IDs unique, objectives match entries).
-- `data/guides.json` — the 47 guides/documents shipped in the app and listed on the site. `categorie` = section in the Guides tab (order of first appearance); `etablissement` = faculty named when sharing (default `FMPM`, `FMPC (Casablanca)`, or `""` when unknown).
+- `data/guides.json` — the 53 guides/documents shipped in the app and listed on the site. `categorie` = section in the Guides tab (order of first appearance); `etablissement` = faculty named when sharing (default `FMPM`, `FMPC (Casablanca)`, or `""` when unknown).
 - `scripts/build_site.py` — generates root `index.html` (download page) from `guides.json` + `index.json`. Stdlib only, deterministic; `check_data.py` fails if the page is stale. `.nojekyll` lets GitHub Pages serve files as-is.
 - `scripts/build_architecture.py` — source text of the two "architecture modulaire" tables transcribed from images; prints them to PDF with headless Chrome. Edit cells there, never the PDFs.
 - `android/app/build.gradle.kts` — build config + `CopyAppContentTask`, which copies repo PDFs/JSON into generated assets with ASCII names.
@@ -87,8 +87,8 @@ _Last synced: 2026-12-16 @ f3d2422 (PR #9 merged: 47 documents, résidanat secti
 
 ## 7. Current State
 - **Last shipped:** `v1.2.3` (2026-12-10, `5de31e9`): PR #7, 8 new documents (simulation, student guide 2020, ECOS guide, stage documents), 26 documents.
-- **Last merged:** PR #9: 19 résidanat documents from the faculty's *Formation spécialisante médecine* page, 3 new sections mirroring it (the 2017 resident guide moved into the first one); with PR #8 (*Projet décanal*, *Organisation des examens écrits*): 47 documents, all in `[Unreleased]`.
-- **Working on now:** nothing open. Next release (v1.2.4) would ship the 21 unreleased documents.
+- **Last merged:** PR #9: 19 résidanat documents from the faculty's *Formation spécialisante médecine* page, 3 new sections mirroring it (the 2017 resident guide moved into the first one); with PR #8 (*Projet décanal*, *Organisation des examens écrits*).
+- **Working on now:** branch `claude/beautiful-hopper-6ip8qd`: 6 documents from an uploaded *Règlements et normes* zip (règlement intérieur 2024, règlement des études et des évaluations, règlement des évaluations 2024, charte des thèses 2024, cahier des normes pédagogiques nationales 2015, formation initiale 2024): 53 documents, 27 in `[Unreleased]`. Next release (v1.2.4) would ship them.
 - **Next up:** see `TRAJECTORY.md`.
 
 ## 8. Update Protocol (Verbatim)
