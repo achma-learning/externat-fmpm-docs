@@ -17,7 +17,7 @@ _Changes since the last version._
 
 ---
 
-## [v1.2.4] — 2026-12-17
+## [v1.2.4] — 2026-12-17 ✅ `a309556`
 _27 new documents (53 in all), from PRs #8, #9 and #10. No app code change._
 
 ### Added

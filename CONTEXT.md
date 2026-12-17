@@ -18,7 +18,7 @@ _Last synced: 2026-12-17 @ 5bb6461 (PR #10 merged; v1.2.4 release: 53 documents)
 - **Tests + lint:** `cd android && ./gradlew :app:testDebugUnitTest :app:lintDebug`.
 - **Build / deploy:** every push to `main` → GitHub Actions builds the APK (artifact `externat-fmpm-apk`). Pushing a tag `v1.2.3` → GitHub Release with `.apk` + `.zip`. Steps are in `RELEASE.md`.
 - **Required secrets:** none. The release key is committed on purpose (`android/signing/`). The Gradle build only reads `VERSION_CODE` and `VERSION_NAME`, which CI sets (`android/app/build.gradle.kts:13-14`). No `.env` file.
-- **Ship an update:** ask Claude Code "release v1.0.1". That means: move CHANGELOG `[Unreleased]` to the new version, merge to `main`, then run the **Android** workflow on `main` with input `version=1.0.1`. The workflow creates the tag and the Release (`RELEASE.md`). Cloud sessions can't push tags (`the remote end hung up unexpectedly`).
+- **Ship an update:** ask Claude Code "release v1.0.1". That means: move CHANGELOG `[Unreleased]` to the new version, merge to `main`, then run the **Android** workflow on `main` with input `version=1.0.1`. The workflow creates the tag and the Release (`RELEASE.md`). Cloud sessions can't push tags (`the remote end hung up unexpectedly`), create them through the API, or dispatch the workflow (403): the owner clicks **Run workflow**.
 
 ## 3. Tech Stack
 - **Data side:** Python 3, `pymupdf` (cut/compress/read PDFs), `python-docx` (reads the hand-corrected transcriptions).
@@ -86,7 +86,7 @@ _Last synced: 2026-12-17 @ 5bb6461 (PR #10 merged; v1.2.4 release: 53 documents)
 - **Known warnings (harmless today):** the test file uses `createAndroidComposeRule`, deprecated in favor of the `v2` API (which needs explicit test synchronization). Gradle also prints "Deprecated Gradle features… incompatible with Gradle 10", coming from plugins.
 
 ## 7. Current State
-- **Last shipped:** `v1.2.4` (2026-12-17): 27 new documents since v1.2.3 (PR #8 projet décanal + examens écrits, PR #9 résidanat sections, PR #10 Règlements et normes zip), 53 documents.
+- **Last shipped:** `v1.2.4` (2026-12-17, `a309556`, verified: APK SHA-256 matches the notes, signed with the repo key, 53 guides inside): 27 new documents since v1.2.3 (PR #8 projet décanal + examens écrits, PR #9 résidanat sections, PR #10 Règlements et normes zip), 53 documents.
 - **Working on now:** nothing open.
 - **Next up:** see `TRAJECTORY.md`.
 
