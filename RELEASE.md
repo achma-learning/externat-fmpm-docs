@@ -12,7 +12,7 @@ The PDFs and JSON in the repo are not a separate track: they ship inside the APK
 ## Current versions
 | Track | Version | Tag | Date | Download latest | Download exactly this version |
 |---|---|---|---|---|---|
-| Android app | 1.2.1 | `v1.2.1` | 2026-12-07 | [latest release](https://github.com/achma-learning/externat-fmpm-docs/releases/latest) | [`externat-fmpm-1.2.1.apk`](https://github.com/achma-learning/externat-fmpm-docs/releases/download/v1.2.1/externat-fmpm-1.2.1.apk) |
+| Android app | 1.2.4 | `v1.2.4` | 2026-12-17 | [latest release](https://github.com/achma-learning/externat-fmpm-docs/releases/latest) | [`externat-fmpm-1.2.4.apk`](https://github.com/achma-learning/externat-fmpm-docs/releases/download/v1.2.4/externat-fmpm-1.2.4.apk) |
 
 ## Roll back a user
 1. Android refuses an APK with a lower `versionCode` than the installed one, so **uninstall first**. This **erases the checklist, favorites and settings**: there is no export yet.
@@ -47,6 +47,7 @@ Manual fallback (🧭): GitHub → Actions → Android → the tag's run → art
 Newest first.
 | Date | Tag | Commit | Files | Notes |
 |---|---|---|---|---|
+| 2026-12-17 | `v1.2.4` | `a309556` | `.apk`, `.zip` | 27 new documents (projet décanal, examens écrits, résidanat sections, règlements et normes), 53 documents. Workflow started by the owner (the cloud session's token can't dispatch it or create tags) |
 | 2026-12-10 | `v1.2.3` | `5de31e9` | `.apk`, `.zip` | 8 new documents (simulation, guide de l'étudiant 2020, ECOS, stage), 26 documents |
 | 2026-12-07 | `v1.2.1` | `21f88ed` | `.apk`, `.zip` | update check (weekly + Settings button), 18 documents |
 | 2026-12-07 | `v1.2.0` | `7dac131` | `.apk`, `.zip` | 13 new documents grouped by section, download site |
