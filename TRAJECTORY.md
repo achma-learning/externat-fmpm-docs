@@ -6,7 +6,7 @@ A native Android app, **"Externat FMPM"**, for my personal phone and tablet. It 
 
 **Done when:**
 - [ ] Installs and runs on Android 7 → latest, phone and tablet, portrait and landscape, light and dark; works in airplane mode and asks for no permissions (only the normal `INTERNET` one, used by the update check).
-- [ ] All 78 objective PDFs and 47 guides/documents open, share to WhatsApp and save via "Enregistrer".
+- [ ] All 78 objective PDFs and 53 guides/documents open, share to WhatsApp and save via "Enregistrer".
 - [ ] Filters, name search and accent-insensitive full-text search work; checklist, favorites and recents survive restarts **and app updates** (same repo key).
 - [ ] CI produces the APK artifact; a `v*` tag produces a Release with `.apk` + `.zip`.
 - [ ] No committed file ≥ 25 MB; no APK in git (only the public release key is committed, on purpose).
@@ -26,6 +26,7 @@ A native Android app, **"Externat FMPM"**, for my personal phone and tablet. It 
 - [ ] **T022** — Make objective IDs survive inserting/removing an objective (today they're positional, so ticks can shift) · start when: I edit the docx sources · `(CONTEXT §6)`
 
 ## ✔️ Done (latest 10)
+- [x] **T033** — "add data here if it's missing, extract .zip first": 6 new documents from the *Règlements et normes* zip (53 in all); the zip's other 2 files, the carnet de stage and the ECOS guide were already in the repo · `(chat)`
 - [x] **T032** — "download pdf from here and add data" (fmpm.uca.ma `page_id=5266`): 19 résidanat documents in 3 new sections mirroring the page ("recheck the pdfs": all byte-identical to a fresh download), 47 in all · `(chat)`
 - [x] **T031** — "add inside app a button to search for update ok apk, and do that automatically weekly… prompt user to accept/deny update": Settings → Mises à jour, weekly check at startup, Mettre à jour / Plus tard dialog · `(chat)`
 - [x] **T030** — "replace [Descriptif 1re année] with this pdf which has all the years": 1st-year file removed, the S1–S8 descriptif (same file as the upload) stays · `(chat)`
